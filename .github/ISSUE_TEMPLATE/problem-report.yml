@@ -1,0 +1,58 @@
+name: Problem report
+description: A report was converted wrongly, or a command failed
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public. Never include customer data.** That means no Oracle report files, SQL, database exports, generated reports, screenshots of them, query results, credentials, or customer, report, table or column names.
+
+        Describe the problem with invented names instead. Report security problems [privately](https://github.com/szenatti/oracle-reports-to-powerbi-accelerator/security/advisories/new).
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The agent prompt or the `ora2pbi` command.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Include finding or reason codes, such as `QUERY_NOT_PARSED`. Replace every real name and path in the output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Code version
+      description: The commit shown by `git log -1 --format=%h`.
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example
+      description: Optional. A small invented report that shows the problem, with only the Oracle construct that causes it.
+      render: xml
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have checked that this issue contains no customer data, real names or credentials.
+          required: true
