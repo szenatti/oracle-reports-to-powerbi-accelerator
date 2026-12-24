@@ -1,0 +1,27 @@
+name: Improvement
+description: Suggest support for an Oracle Reports construct, or another improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public. Never include customer data.** Use invented report, table and column names, and no screenshots of real reports.
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: The Oracle Reports construct or the task, and what the toolkit does with it today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you suggest
+      description: How it should look or behave in Power BI, if you know.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have checked that this issue contains no customer data, real names or credentials.
+          required: true

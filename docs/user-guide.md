@@ -417,6 +417,5 @@ uv run python scripts/generate_schemas.py
 uv run python scripts/generate_example_reports.py
 ```
 
-The examples and tests use synthetic data only. CI runs on one
-`ubuntu-latest` runner. Windows and macOS are supported environments, but CI
-does not run on them.
+The examples and tests use synthetic data only. CI runs these checks on
+Windows, macOS and Linux.

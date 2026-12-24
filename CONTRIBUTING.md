@@ -29,7 +29,7 @@ not in public issues.
 
 ## Reporting a problem
 
-Open an issue with:
+Open an issue with the problem report form, which asks for:
 
 - what you ran (the agent prompt or `ora2pbi` command) and on which operating
   system;
