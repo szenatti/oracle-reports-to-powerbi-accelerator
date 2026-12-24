@@ -1,0 +1,2281 @@
+{
+  "attachedLibraries": [
+    {
+      "id": "RPT-0007:ATTACHEDLIBRARIES[1]/SYNTHETIC_COMMON",
+      "name": "SYNTHETIC_COMMON",
+      "sourceAttributes": {
+        "name": "SYNTHETIC_COMMON"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/attachedLibraries/attachedLibrary",
+        "line": 133
+      }
+    }
+  ],
+  "crdVersion": "1.0",
+  "dataModel": {
+    "dataItems": [
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/CUSTOMER_ID",
+        "name": "CUSTOMER_ID",
+        "selectColumnRef": "CUSTOMER_ID",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "CUSTOMER_ID"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/dataItem",
+          "line": 11
+        }
+      },
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/CUSTOMER_ID1",
+        "name": "CUSTOMER_ID1",
+        "selectColumnRef": "CUSTOMER_ID1",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "CUSTOMER_ID1"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/dataItem",
+          "line": 13
+        }
+      },
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/ORDER_ID",
+        "name": "ORDER_ID",
+        "selectColumnRef": "ORDER_ID",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "ORDER_ID"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/dataItem[1]",
+          "line": 15
+        }
+      },
+      {
+        "dataType": "character",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/ORDER_STATUS",
+        "name": "ORDER_STATUS",
+        "selectColumnRef": "ORDER_STATUS",
+        "sourceAttributes": {
+          "datatype": "character",
+          "name": "ORDER_STATUS"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/dataItem[2]",
+          "line": 16
+        }
+      },
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT",
+        "name": "AMOUNT",
+        "selectColumnRef": "AMOUNT",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "AMOUNT"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/dataItem[3]",
+          "line": 17
+        }
+      },
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_LINES/G_LINES",
+        "id": "RPT-0007:DATA[1]/Q_LINES/G_LINES/ORDER_ID1",
+        "name": "ORDER_ID1",
+        "selectColumnRef": "ORDER_ID1",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "ORDER_ID1"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[2]/group/dataItem[1]",
+          "line": 41
+        }
+      },
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_LINES/G_LINES",
+        "id": "RPT-0007:DATA[1]/Q_LINES/G_LINES/LINE_NUMBER",
+        "name": "LINE_NUMBER",
+        "selectColumnRef": "LINE_NUMBER",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "LINE_NUMBER"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[2]/group/dataItem[2]",
+          "line": 42
+        }
+      },
+      {
+        "dataType": "number",
+        "expression": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_LINES/G_LINES",
+        "id": "RPT-0007:DATA[1]/Q_LINES/G_LINES/AMOUNT1",
+        "name": "AMOUNT1",
+        "selectColumnRef": "AMOUNT1",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "AMOUNT1"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[2]/group/dataItem[3]",
+          "line": 43
+        }
+      }
+    ],
+    "derivedColumns": [
+      {
+        "compute": null,
+        "dataType": "number",
+        "function": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_ARITHMETIC",
+        "kind": "formula",
+        "name": "CF_ARITHMETIC",
+        "plsql": "\n        function CF_ARITHMETIC return number is\n        begin\n          return :AMOUNT * 2 + 1;\n        end;\n      ",
+        "reset": null,
+        "resetRef": null,
+        "source": "CF_ARITHMETIC",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "CF_ARITHMETIC",
+          "source": "CF_ARITHMETIC"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/formula[1]",
+          "line": 18
+        },
+        "sourceRef": null,
+        "translation": {
+          "expression": {
+            "left": {
+              "left": {
+                "name": "AMOUNT",
+                "node": "column",
+                "ref": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT"
+              },
+              "node": "binary",
+              "operator": "multiply",
+              "right": {
+                "node": "literal",
+                "value": "2",
+                "valueType": "number"
+              }
+            },
+            "node": "binary",
+            "operator": "add",
+            "right": {
+              "node": "literal",
+              "value": "1",
+              "valueType": "number"
+            }
+          },
+          "reasonCode": null,
+          "ruleId": "F-ARITHMETIC",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": null,
+        "dataType": "number",
+        "function": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_NVL",
+        "kind": "formula",
+        "name": "CF_NVL",
+        "plsql": "\n        function CF_NVL return number is\n        begin\n          return NVL(:AMOUNT, 0);\n        end;\n      ",
+        "reset": null,
+        "resetRef": null,
+        "source": "CF_NVL",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "CF_NVL",
+          "source": "CF_NVL"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/formula[2]",
+          "line": 19
+        },
+        "sourceRef": null,
+        "translation": {
+          "expression": {
+            "arguments": [
+              {
+                "name": "AMOUNT",
+                "node": "column",
+                "ref": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT"
+              },
+              {
+                "node": "literal",
+                "value": "0",
+                "valueType": "number"
+              }
+            ],
+            "name": "nvl",
+            "node": "function"
+          },
+          "reasonCode": null,
+          "ruleId": "F-NVL",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": null,
+        "dataType": "number",
+        "function": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_DECODE",
+        "kind": "formula",
+        "name": "CF_DECODE",
+        "plsql": "\n        function CF_DECODE return number is\n        begin\n          return DECODE(:ORDER_STATUS, 'OPEN', 1, 0);\n        end;\n      ",
+        "reset": null,
+        "resetRef": null,
+        "source": "CF_DECODE",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "CF_DECODE",
+          "source": "CF_DECODE"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/formula[3]",
+          "line": 20
+        },
+        "sourceRef": null,
+        "translation": {
+          "expression": {
+            "branches": [
+              {
+                "then": {
+                  "node": "literal",
+                  "value": "1",
+                  "valueType": "number"
+                },
+                "when": {
+                  "left": {
+                    "name": "ORDER_STATUS",
+                    "node": "column",
+                    "ref": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/ORDER_STATUS"
+                  },
+                  "node": "binary",
+                  "operator": "notDistinct",
+                  "right": {
+                    "node": "literal",
+                    "value": "OPEN",
+                    "valueType": "string"
+                  }
+                }
+              }
+            ],
+            "else": {
+              "node": "literal",
+              "value": "0",
+              "valueType": "number"
+            },
+            "node": "case"
+          },
+          "reasonCode": null,
+          "ruleId": "F-DECODE",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": null,
+        "dataType": "number",
+        "function": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_CASE",
+        "kind": "formula",
+        "name": "CF_CASE",
+        "plsql": "\n        function CF_CASE return number is\n        begin\n          if :AMOUNT > 100 then return :AMOUNT; else return 0; end if;\n        end;\n      ",
+        "reset": null,
+        "resetRef": null,
+        "source": "CF_CASE",
+        "sourceAttributes": {
+          "datatype": "number",
+          "name": "CF_CASE",
+          "source": "CF_CASE"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/formula[4]",
+          "line": 21
+        },
+        "sourceRef": null,
+        "translation": {
+          "expression": {
+            "branches": [
+              {
+                "then": {
+                  "name": "AMOUNT",
+                  "node": "column",
+                  "ref": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT"
+                },
+                "when": {
+                  "left": {
+                    "name": "AMOUNT",
+                    "node": "column",
+                    "ref": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT"
+                  },
+                  "node": "binary",
+                  "operator": "gt",
+                  "right": {
+                    "node": "literal",
+                    "value": "100",
+                    "valueType": "number"
+                  }
+                }
+              }
+            ],
+            "else": {
+              "node": "literal",
+              "value": "0",
+              "valueType": "number"
+            },
+            "node": "case"
+          },
+          "reasonCode": null,
+          "ruleId": "F-CASE",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": null,
+        "dataType": "character",
+        "function": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_DATE_TEXT",
+        "kind": "formula",
+        "name": "CF_DATE_TEXT",
+        "plsql": "\n        function CF_DATE_TEXT return character is\n        begin\n          return TO_CHAR(SYSDATE, 'YYYY-MM-DD');\n        end;\n      ",
+        "reset": null,
+        "resetRef": null,
+        "source": "CF_DATE_TEXT",
+        "sourceAttributes": {
+          "datatype": "character",
+          "name": "CF_DATE_TEXT",
+          "source": "CF_DATE_TEXT"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/formula[5]",
+          "line": 22
+        },
+        "sourceRef": null,
+        "translation": {
+          "expression": {
+            "mask": "YYYY-MM-DD",
+            "node": "format",
+            "value": {
+              "name": "sysdate",
+              "node": "systemValue"
+            }
+          },
+          "reasonCode": null,
+          "ruleId": "F-TO-CHAR",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": "group",
+        "dataType": null,
+        "function": "sum",
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_ORDER_TOTAL",
+        "kind": "summary",
+        "name": "CS_ORDER_TOTAL",
+        "plsql": null,
+        "reset": "G_ORDER",
+        "resetRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "source": "AMOUNT",
+        "sourceAttributes": {
+          "compute": "group",
+          "function": "sum",
+          "name": "CS_ORDER_TOTAL",
+          "reset": "G_ORDER",
+          "source": "AMOUNT"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/summary[1]",
+          "line": 24
+        },
+        "sourceRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT",
+        "translation": {
+          "expression": null,
+          "reasonCode": null,
+          "ruleId": "S-SUMMARY",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": "report",
+        "dataType": null,
+        "function": "sum",
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_REPORT_TOTAL",
+        "kind": "summary",
+        "name": "CS_REPORT_TOTAL",
+        "plsql": null,
+        "reset": "report",
+        "resetRef": "report",
+        "source": "AMOUNT",
+        "sourceAttributes": {
+          "compute": "report",
+          "function": "sum",
+          "name": "CS_REPORT_TOTAL",
+          "reset": "report",
+          "source": "AMOUNT"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/summary[2]",
+          "line": 26
+        },
+        "sourceRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT",
+        "translation": {
+          "expression": null,
+          "reasonCode": null,
+          "ruleId": "S-SUMMARY",
+          "status": "auto"
+        }
+      },
+      {
+        "compute": "report",
+        "dataType": null,
+        "function": "median",
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_UNKNOWN",
+        "kind": "summary",
+        "name": "CS_UNKNOWN",
+        "plsql": null,
+        "reset": "report",
+        "resetRef": "report",
+        "source": "AMOUNT",
+        "sourceAttributes": {
+          "compute": "report",
+          "function": "median",
+          "name": "CS_UNKNOWN",
+          "reset": "report",
+          "source": "AMOUNT"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/summary[3]",
+          "line": 28
+        },
+        "sourceRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT",
+        "translation": {
+          "expression": null,
+          "reasonCode": "UNKNOWN_SUMMARY_FUNCTION",
+          "ruleId": null,
+          "status": "unsupported"
+        }
+      },
+      {
+        "compute": null,
+        "dataType": "character",
+        "function": null,
+        "groupRef": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CP_REVIEW",
+        "kind": "placeholder",
+        "name": "CP_REVIEW",
+        "plsql": null,
+        "reset": null,
+        "resetRef": null,
+        "source": null,
+        "sourceAttributes": {
+          "datatype": "character",
+          "name": "CP_REVIEW"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group/placeholder",
+          "line": 29
+        },
+        "sourceRef": null,
+        "translation": {
+          "expression": null,
+          "reasonCode": "PLACEHOLDER_REQUIRES_REDEVELOPMENT",
+          "ruleId": null,
+          "status": "manual"
+        }
+      }
+    ],
+    "groups": [
+      {
+        "breakColumns": [
+          "CUSTOMER_ID"
+        ],
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION",
+        "level": 1,
+        "name": "G_REGION",
+        "parent": null,
+        "queryRef": "RPT-0007:DATA[1]/Q_ORDERS",
+        "sourceAttributes": {
+          "name": "G_REGION"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group",
+          "line": 10
+        }
+      },
+      {
+        "breakColumns": [
+          "CUSTOMER_ID1"
+        ],
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER",
+        "level": 2,
+        "name": "G_CUSTOMER",
+        "parent": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION",
+        "queryRef": "RPT-0007:DATA[1]/Q_ORDERS",
+        "sourceAttributes": {
+          "name": "G_CUSTOMER"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group",
+          "line": 12
+        }
+      },
+      {
+        "breakColumns": [
+          "ORDER_ID",
+          "ORDER_STATUS",
+          "AMOUNT"
+        ],
+        "id": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "level": 3,
+        "name": "G_ORDER",
+        "parent": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER",
+        "queryRef": "RPT-0007:DATA[1]/Q_ORDERS",
+        "sourceAttributes": {
+          "name": "G_ORDER"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/group/group/group",
+          "line": 14
+        }
+      },
+      {
+        "breakColumns": [
+          "ORDER_ID1",
+          "LINE_NUMBER",
+          "AMOUNT1"
+        ],
+        "id": "RPT-0007:DATA[1]/Q_LINES/G_LINES",
+        "level": 1,
+        "name": "G_LINES",
+        "parent": null,
+        "queryRef": "RPT-0007:DATA[1]/Q_LINES",
+        "sourceAttributes": {
+          "name": "G_LINES"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[2]/group",
+          "line": 40
+        }
+      }
+    ],
+    "links": [
+      {
+        "childColumn": "RPT-0007:DATA[1]/Q_LINES/G_LINES/ORDER_ID1",
+        "childQuery": "RPT-0007:DATA[1]/Q_LINES",
+        "condition": "eq",
+        "id": "RPT-0007:DATA[1]/L_ORDERS_LINES",
+        "name": "L_ORDERS_LINES",
+        "parentColumn": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/ORDER_ID",
+        "parentGroup": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER",
+        "sourceAttributes": {
+          "childColumn": "ORDER_ID1",
+          "childQuery": "Q_LINES",
+          "condition": "eq",
+          "name": "L_ORDERS_LINES",
+          "parentColumn": "ORDER_ID",
+          "parentGroup": "G_ORDER",
+          "sqlClause": "where"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/link",
+          "line": 47
+        },
+        "sqlClause": "where"
+      }
+    ],
+    "queries": [
+      {
+        "bindReferences": [
+          {
+            "kind": "parameter",
+            "name": "P_STATUS",
+            "queryRef": null,
+            "ref": "RPT-0007:DATA[1]/P_STATUS",
+            "status": "resolved"
+          }
+        ],
+        "catalogueStatus": "resolved",
+        "columnResolutions": [
+          {
+            "name": "AMOUNT",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDERS"
+          },
+          {
+            "name": "CUSTOMER_ID",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDERS"
+          },
+          {
+            "name": "ORDER_ID",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDERS"
+          },
+          {
+            "name": "ORDER_STATUS",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDERS"
+          }
+        ],
+        "id": "RPT-0007:DATA[1]/Q_ORDERS",
+        "lexicalParams": [
+          "P_ORDER_FILTER"
+        ],
+        "name": "Q_ORDERS",
+        "parseStatus": "parsed",
+        "referencedColumns": [
+          "AMOUNT",
+          "CUSTOMER_ID",
+          "ORDER_ID",
+          "ORDER_STATUS"
+        ],
+        "selectedColumns": [
+          "ORDER_ID",
+          "CUSTOMER_ID",
+          "CUSTOMER_ID1",
+          "ORDER_STATUS",
+          "AMOUNT"
+        ],
+        "sourceAttributes": {
+          "defaultGroupName": "G_REGION",
+          "name": "Q_ORDERS"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[1]",
+          "line": 3
+        },
+        "sourceType": "select",
+        "sql": "\n        SELECT order_id, customer_id, customer_id AS customer_id1, order_status, amount\n        FROM synthetic.synthetic_orders\n        WHERE order_status = :P_STATUS\n          AND order_id = &P_ORDER_FILTER\n      ",
+        "sqlSourceLocation": {
+          "elementPath": "/report/data/dataSource[1]/select",
+          "line": 4
+        },
+        "tables": [
+          "SYNTHETIC.SYNTHETIC_ORDERS"
+        ]
+      },
+      {
+        "bindReferences": [
+          {
+            "kind": "parameter",
+            "name": "P_ORDER",
+            "queryRef": null,
+            "ref": "RPT-0007:DATA[1]/P_ORDER",
+            "status": "resolved"
+          }
+        ],
+        "catalogueStatus": "resolved",
+        "columnResolutions": [
+          {
+            "name": "AMOUNT",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDER_LINES"
+          },
+          {
+            "name": "LINE_NUMBER",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDER_LINES"
+          },
+          {
+            "name": "ORDER_ID",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_ORDER_LINES"
+          }
+        ],
+        "id": "RPT-0007:DATA[1]/Q_LINES",
+        "lexicalParams": [],
+        "name": "Q_LINES",
+        "parseStatus": "parsed",
+        "referencedColumns": [
+          "AMOUNT",
+          "LINE_NUMBER",
+          "ORDER_ID"
+        ],
+        "selectedColumns": [
+          "ORDER_ID1",
+          "LINE_NUMBER",
+          "AMOUNT1"
+        ],
+        "sourceAttributes": {
+          "defaultGroupName": "G_LINES",
+          "name": "Q_LINES"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/dataSource[2]",
+          "line": 34
+        },
+        "sourceType": "select",
+        "sql": "\n        SELECT order_id AS order_id1, line_number, amount AS amount1\n        FROM synthetic.synthetic_order_lines\n        WHERE order_id = :P_ORDER\n      ",
+        "sqlSourceLocation": {
+          "elementPath": "/report/data/dataSource[2]/select",
+          "line": 35
+        },
+        "tables": [
+          "SYNTHETIC.SYNTHETIC_ORDER_LINES"
+        ]
+      },
+      {
+        "bindReferences": [],
+        "catalogueStatus": "resolved",
+        "columnResolutions": [
+          {
+            "name": "STATUS_NAME",
+            "status": "resolved",
+            "tableRef": "SYNTHETIC.SYNTHETIC_STATUSES"
+          }
+        ],
+        "id": "RPT-0007:DATA[1]/P_STATUS/LISTOFVALUES[1]/SELECTSTATEMENT[1]",
+        "lexicalParams": [],
+        "name": "P_STATUS_LOV",
+        "parseStatus": "parsed",
+        "referencedColumns": [
+          "STATUS_NAME"
+        ],
+        "selectedColumns": [
+          "STATUS_NAME"
+        ],
+        "sourceAttributes": {},
+        "sourceLocation": {
+          "elementPath": "/report/data/parameter[1]/listOfValues/selectStatement",
+          "line": 51
+        },
+        "sourceType": "listOfValues",
+        "sql": "\n          SELECT status_name FROM synthetic.synthetic_statuses\n        ",
+        "sqlSourceLocation": {
+          "elementPath": "/report/data/parameter[1]/listOfValues/selectStatement",
+          "line": 51
+        },
+        "tables": [
+          "SYNTHETIC.SYNTHETIC_STATUSES"
+        ]
+      }
+    ],
+    "sourceAttributes": {}
+  },
+  "features": [
+    {
+      "code": "ORA_ATTACHED_LIBRARY",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:ATTACHEDLIBRARIES[1]/SYNTHETIC_COMMON"
+    },
+    {
+      "code": "ORA_BIND_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS"
+    },
+    {
+      "code": "ORA_BIND_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_LINES"
+    },
+    {
+      "code": "ORA_BOILERPLATE",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/B_LABEL"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/CUSTOMER_ID"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/CUSTOMER_ID1"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/ORDER_ID"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/ORDER_STATUS"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/AMOUNT"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_LINES/G_LINES/ORDER_ID1"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_LINES/G_LINES/LINE_NUMBER"
+    },
+    {
+      "code": "ORA_DATA_ITEM",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_LINES/G_LINES/AMOUNT1"
+    },
+    {
+      "code": "ORA_DATA_LINK",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/L_ORDERS_LINES"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/header/PAGEHEADER[1]/F_PAGE_NUMBER"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/header/PAGEHEADER[1]/F_HEADER_DATE"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/F_CUSTOMER"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_ORDER"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_AMOUNT"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/HEADER[1]/F_ORDER_HEADER"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/FOOTER[1]/F_ORDER_FOOTER"
+    },
+    {
+      "code": "ORA_FIELD",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/footer/PAGEFOOTER[1]/F_PAGE_TOTAL"
+    },
+    {
+      "code": "ORA_FORMAT_TRIGGER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_AMOUNT/ADVANCEDLAYOUT[1]"
+    },
+    {
+      "code": "ORA_FORMULA_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_ARITHMETIC"
+    },
+    {
+      "code": "ORA_FORMULA_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_NVL"
+    },
+    {
+      "code": "ORA_FORMULA_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_DECODE"
+    },
+    {
+      "code": "ORA_FORMULA_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_CASE"
+    },
+    {
+      "code": "ORA_FORMULA_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_DATE_TEXT"
+    },
+    {
+      "code": "ORA_FORMULA_SIMPLE",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_ARITHMETIC"
+    },
+    {
+      "code": "ORA_FORMULA_SIMPLE",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_NVL"
+    },
+    {
+      "code": "ORA_FORMULA_SIMPLE",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_DECODE"
+    },
+    {
+      "code": "ORA_FORMULA_SIMPLE",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_CASE"
+    },
+    {
+      "code": "ORA_FORMULA_SIMPLE",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CF_DATE_TEXT"
+    },
+    {
+      "code": "ORA_GROUP",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION"
+    },
+    {
+      "code": "ORA_GROUP",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER"
+    },
+    {
+      "code": "ORA_GROUP",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER"
+    },
+    {
+      "code": "ORA_GROUP",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_LINES/G_LINES"
+    },
+    {
+      "code": "ORA_LEXICAL_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS"
+    },
+    {
+      "code": "ORA_LIST_OF_VALUES",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_STATUS/LISTOFVALUES[1]"
+    },
+    {
+      "code": "ORA_LIST_OF_VALUES",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_REGION/LISTOFVALUES[1]"
+    },
+    {
+      "code": "ORA_LIST_OF_VALUES_QUERY",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_STATUS/LISTOFVALUES[1]/SELECTSTATEMENT[1]"
+    },
+    {
+      "code": "ORA_PAGE_FOOTER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/FOOTER[1]"
+    },
+    {
+      "code": "ORA_PAGE_FOOTER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/footer/PAGEFOOTER[1]"
+    },
+    {
+      "code": "ORA_PAGE_HEADER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/header/PAGEHEADER[1]"
+    },
+    {
+      "code": "ORA_PAGE_HEADER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/HEADER[1]"
+    },
+    {
+      "code": "ORA_PAPER_LAYOUT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PAPERLAYOUT[1]"
+    },
+    {
+      "code": "ORA_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_STATUS"
+    },
+    {
+      "code": "ORA_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_REGION"
+    },
+    {
+      "code": "ORA_PLACEHOLDER_COLUMN",
+      "reasonCode": "PLACEHOLDER_REQUIRES_REDEVELOPMENT",
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CP_REVIEW"
+    },
+    {
+      "code": "ORA_PRINT_DESTINATION",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/DESTYPE"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/CF_ARITHMETIC"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/CF_NVL"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/CF_DECODE"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/CF_CASE"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/CF_DATE_TEXT"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/BEFORE_REPORT"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/P_STATUS_VALID"
+    },
+    {
+      "code": "ORA_PROGRAM_UNIT",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:PROGRAMUNITS[1]/F_AMOUNT_FORMAT"
+    },
+    {
+      "code": "ORA_QUERY",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS"
+    },
+    {
+      "code": "ORA_QUERY",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/Q_LINES"
+    },
+    {
+      "code": "ORA_REPEATING_FRAME",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS"
+    },
+    {
+      "code": "ORA_REPEATING_FRAME",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS"
+    },
+    {
+      "code": "ORA_REPORT_TRIGGER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:REPORT"
+    },
+    {
+      "code": "ORA_SUMMARY_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_ORDER_TOTAL"
+    },
+    {
+      "code": "ORA_SUMMARY_COLUMN",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_REPORT_TOTAL"
+    },
+    {
+      "code": "ORA_SUMMARY_COLUMN",
+      "reasonCode": "UNKNOWN_SUMMARY_FUNCTION",
+      "status": "unsupported",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_UNKNOWN"
+    },
+    {
+      "code": "ORA_SUMMARY_REGULAR",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_ORDER_TOTAL"
+    },
+    {
+      "code": "ORA_SUMMARY_REGULAR",
+      "reasonCode": null,
+      "status": "auto",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_REPORT_TOTAL"
+    },
+    {
+      "code": "ORA_SUMMARY_REGULAR",
+      "reasonCode": "UNKNOWN_SUMMARY_FUNCTION",
+      "status": "unsupported",
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_UNKNOWN"
+    },
+    {
+      "code": "ORA_SYSTEM_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/DESTYPE"
+    },
+    {
+      "code": "ORA_USER_PARAMETER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_ORDER"
+    },
+    {
+      "code": "ORA_VALIDATION_TRIGGER",
+      "reasonCode": null,
+      "status": "manual",
+      "traceId": "RPT-0007:DATA[1]/P_STATUS"
+    }
+  ],
+  "findings": [
+    {
+      "code": "LEXICAL_PARAMETER_REQUIRES_REVIEW",
+      "id": "CRD-F-0001",
+      "message": "Lexical SQL parameters require manual security and semantics review",
+      "severity": "warning",
+      "sourceLocation": {
+        "elementPath": "/report/data/dataSource[1]/select",
+        "line": 4
+      },
+      "traceId": null
+    },
+    {
+      "code": "UNMODELLED_XML_ELEMENT",
+      "id": "CRD-F-0002",
+      "message": "XML element is not modelled; its serialised XML is retained verbatim",
+      "severity": "warning",
+      "sourceLocation": {
+        "elementPath": "/report/futureElement",
+        "line": 175
+      },
+      "traceId": "RPT-0007:FUTUREELEMENT[1]"
+    },
+    {
+      "code": "UNMODELLED_XML_ELEMENT",
+      "id": "CRD-F-0003",
+      "message": "XML element is not modelled; its serialised XML is retained verbatim",
+      "severity": "warning",
+      "sourceLocation": {
+        "elementPath": "/report/futureElement/futureChild",
+        "line": 175
+      },
+      "traceId": "RPT-0007:FUTUREELEMENT[1]/FUTURECHILD[1]"
+    },
+    {
+      "code": "LEXICAL_PARAMETER_REQUIRES_REVIEW",
+      "id": "CRD-F-0004",
+      "message": "Lexical SQL parameters require manual security and semantics review",
+      "severity": "warning",
+      "sourceLocation": {
+        "elementPath": "/report/data/dataSource[1]",
+        "line": 3
+      },
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS"
+    },
+    {
+      "code": "UNKNOWN_SUMMARY_FUNCTION",
+      "id": "CRD-F-0005",
+      "message": "Summary function is not recognised and has not been defaulted",
+      "severity": "warning",
+      "sourceLocation": {
+        "elementPath": "/report/data/dataSource[1]/group/group/group/summary[3]",
+        "line": 28
+      },
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CS_UNKNOWN"
+    },
+    {
+      "code": "PLACEHOLDER_REQUIRES_REDEVELOPMENT",
+      "id": "CRD-F-0006",
+      "message": "Placeholder column is preserved and requires an explicit target implementation",
+      "severity": "warning",
+      "sourceLocation": {
+        "elementPath": "/report/data/dataSource[1]/group/group/group/placeholder",
+        "line": 29
+      },
+      "traceId": "RPT-0007:DATA[1]/Q_ORDERS/G_REGION/G_CUSTOMER/G_ORDER/CP_REVIEW"
+    }
+  ],
+  "layout": {
+    "sections": [
+      {
+        "attributes": {
+          "name": "header"
+        },
+        "children": [
+          {
+            "attributes": {},
+            "children": [
+              {
+                "attributes": {
+                  "formatMask": "999",
+                  "name": "F_PAGE_NUMBER",
+                  "source": "PAGE_NUMBER"
+                },
+                "children": [],
+                "colour": {},
+                "font": {},
+                "formatMask": "999",
+                "geometry": null,
+                "name": "F_PAGE_NUMBER",
+                "printDirection": null,
+                "sourceLocation": {
+                  "elementPath": "/report/layout/section[1]/pageHeader/field[1]",
+                  "line": 141
+                },
+                "sourceRef": "PAGE_NUMBER",
+                "text": null,
+                "traceId": "RPT-0007:LAYOUT[1]/header/PAGEHEADER[1]/F_PAGE_NUMBER",
+                "type": "field",
+                "verification": "documented"
+              },
+              {
+                "attributes": {
+                  "formatMask": "DD-MON-YYYY",
+                  "name": "F_HEADER_DATE",
+                  "source": "SYSDATE"
+                },
+                "children": [],
+                "colour": {},
+                "font": {},
+                "formatMask": "DD-MON-YYYY",
+                "geometry": null,
+                "name": "F_HEADER_DATE",
+                "printDirection": null,
+                "sourceLocation": {
+                  "elementPath": "/report/layout/section[1]/pageHeader/field[2]",
+                  "line": 142
+                },
+                "sourceRef": "SYSDATE",
+                "text": null,
+                "traceId": "RPT-0007:LAYOUT[1]/header/PAGEHEADER[1]/F_HEADER_DATE",
+                "type": "field",
+                "verification": "documented"
+              }
+            ],
+            "colour": {},
+            "font": {},
+            "formatMask": null,
+            "geometry": null,
+            "name": null,
+            "printDirection": null,
+            "sourceLocation": {
+              "elementPath": "/report/layout/section[1]/pageHeader",
+              "line": 140
+            },
+            "sourceRef": null,
+            "text": null,
+            "traceId": "RPT-0007:LAYOUT[1]/header/PAGEHEADER[1]",
+            "type": "pageHeader",
+            "verification": "unverified"
+          }
+        ],
+        "colour": {},
+        "font": {},
+        "formatMask": null,
+        "geometry": null,
+        "name": "header",
+        "printDirection": null,
+        "sourceLocation": {
+          "elementPath": "/report/layout/section[1]",
+          "line": 139
+        },
+        "sourceRef": null,
+        "text": null,
+        "traceId": "RPT-0007:LAYOUT[1]/header",
+        "type": "section",
+        "verification": "documented"
+      },
+      {
+        "attributes": {
+          "name": "main"
+        },
+        "children": [
+          {
+            "attributes": {},
+            "children": [
+              {
+                "attributes": {
+                  "bottom": "1.27",
+                  "left": "1.27",
+                  "right": "1.27",
+                  "top": "1.27"
+                },
+                "children": [],
+                "colour": {},
+                "font": {},
+                "formatMask": null,
+                "geometry": null,
+                "name": null,
+                "printDirection": null,
+                "sourceLocation": {
+                  "elementPath": "/report/layout/section[2]/body/margin",
+                  "line": 147
+                },
+                "sourceRef": null,
+                "text": null,
+                "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/MARGIN[1]",
+                "type": "margin",
+                "verification": "unverified"
+              },
+              {
+                "attributes": {
+                  "name": "R_CUSTOMERS",
+                  "printDirection": "down",
+                  "source": "G_REGION"
+                },
+                "children": [
+                  {
+                    "attributes": {
+                      "height": "1.27",
+                      "unit": "cm",
+                      "width": "17.78",
+                      "x": "2.54",
+                      "y": "5.08"
+                    },
+                    "children": [],
+                    "colour": {},
+                    "font": {},
+                    "formatMask": null,
+                    "geometry": null,
+                    "name": null,
+                    "printDirection": null,
+                    "sourceLocation": {
+                      "elementPath": "/report/layout/section[2]/body/repeatingFrame/geometryInfo",
+                      "line": 149
+                    },
+                    "sourceRef": null,
+                    "text": null,
+                    "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/GEOMETRYINFO[1]",
+                    "type": "geometryInfo",
+                    "verification": "unverified"
+                  },
+                  {
+                    "attributes": {
+                      "font": "Arial",
+                      "fontSize": "10",
+                      "fontStyle": "bold",
+                      "name": "F_CUSTOMER",
+                      "source": "CUSTOMER_ID",
+                      "textColor": "blue"
+                    },
+                    "children": [],
+                    "colour": {
+                      "textColor": "blue"
+                    },
+                    "font": {
+                      "font": "Arial",
+                      "fontSize": "10",
+                      "fontStyle": "bold"
+                    },
+                    "formatMask": null,
+                    "geometry": null,
+                    "name": "F_CUSTOMER",
+                    "printDirection": null,
+                    "sourceLocation": {
+                      "elementPath": "/report/layout/section[2]/body/repeatingFrame/field",
+                      "line": 151
+                    },
+                    "sourceRef": "CUSTOMER_ID",
+                    "text": null,
+                    "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/F_CUSTOMER",
+                    "type": "field",
+                    "verification": "documented"
+                  },
+                  {
+                    "attributes": {
+                      "name": "R_ORDERS",
+                      "printDirection": "down",
+                      "source": "G_ORDER"
+                    },
+                    "children": [
+                      {
+                        "attributes": {
+                          "name": "F_ORDER",
+                          "source": "ORDER_ID"
+                        },
+                        "children": [],
+                        "colour": {},
+                        "font": {},
+                        "formatMask": null,
+                        "geometry": null,
+                        "name": "F_ORDER",
+                        "printDirection": null,
+                        "sourceLocation": {
+                          "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/field[1]",
+                          "line": 153
+                        },
+                        "sourceRef": "ORDER_ID",
+                        "text": null,
+                        "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_ORDER",
+                        "type": "field",
+                        "verification": "documented"
+                      },
+                      {
+                        "attributes": {
+                          "formatMask": "FM999G999D00",
+                          "name": "F_AMOUNT",
+                          "source": "AMOUNT"
+                        },
+                        "children": [
+                          {
+                            "attributes": {
+                              "formatTrigger": "F_AMOUNT_FORMAT"
+                            },
+                            "children": [],
+                            "colour": {},
+                            "font": {},
+                            "formatMask": null,
+                            "geometry": null,
+                            "name": null,
+                            "printDirection": null,
+                            "sourceLocation": {
+                              "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/field[2]/advancedLayout",
+                              "line": 155
+                            },
+                            "sourceRef": null,
+                            "text": null,
+                            "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_AMOUNT/ADVANCEDLAYOUT[1]",
+                            "type": "advancedLayout",
+                            "verification": "documented"
+                          }
+                        ],
+                        "colour": {},
+                        "font": {},
+                        "formatMask": "FM999G999D00",
+                        "geometry": null,
+                        "name": "F_AMOUNT",
+                        "printDirection": null,
+                        "sourceLocation": {
+                          "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/field[2]",
+                          "line": 154
+                        },
+                        "sourceRef": "AMOUNT",
+                        "text": null,
+                        "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_AMOUNT",
+                        "type": "field",
+                        "verification": "documented"
+                      },
+                      {
+                        "attributes": {
+                          "name": "B_LABEL"
+                        },
+                        "children": [
+                          {
+                            "attributes": {},
+                            "children": [
+                              {
+                                "attributes": {},
+                                "children": [],
+                                "colour": {},
+                                "font": {},
+                                "formatMask": null,
+                                "geometry": null,
+                                "name": null,
+                                "printDirection": null,
+                                "sourceLocation": {
+                                  "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/boilerplate/textSegment/string",
+                                  "line": 158
+                                },
+                                "sourceRef": null,
+                                "text": "Synthetic order total",
+                                "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/B_LABEL/TEXTSEGMENT[1]/STRING[1]",
+                                "type": "string",
+                                "verification": "unverified"
+                              }
+                            ],
+                            "colour": {},
+                            "font": {},
+                            "formatMask": null,
+                            "geometry": null,
+                            "name": null,
+                            "printDirection": null,
+                            "sourceLocation": {
+                              "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/boilerplate/textSegment",
+                              "line": 158
+                            },
+                            "sourceRef": null,
+                            "text": "Synthetic order total",
+                            "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/B_LABEL/TEXTSEGMENT[1]",
+                            "type": "textSegment",
+                            "verification": "unverified"
+                          }
+                        ],
+                        "colour": {},
+                        "font": {},
+                        "formatMask": null,
+                        "geometry": null,
+                        "name": "B_LABEL",
+                        "printDirection": null,
+                        "sourceLocation": {
+                          "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/boilerplate",
+                          "line": 157
+                        },
+                        "sourceRef": null,
+                        "text": "\n              Synthetic order total\n            ",
+                        "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/B_LABEL",
+                        "type": "boilerplate",
+                        "verification": "unverified"
+                      },
+                      {
+                        "attributes": {
+                          "lineColor": "black",
+                          "name": "L_RULE"
+                        },
+                        "children": [
+                          {
+                            "attributes": {
+                              "height": "0",
+                              "unit": "cm",
+                              "width": "10",
+                              "x": "0",
+                              "y": "0"
+                            },
+                            "children": [],
+                            "colour": {},
+                            "font": {},
+                            "formatMask": null,
+                            "geometry": null,
+                            "name": null,
+                            "printDirection": null,
+                            "sourceLocation": {
+                              "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/line/geometryInfo",
+                              "line": 161
+                            },
+                            "sourceRef": null,
+                            "text": null,
+                            "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/L_RULE/GEOMETRYINFO[1]",
+                            "type": "geometryInfo",
+                            "verification": "unverified"
+                          }
+                        ],
+                        "colour": {
+                          "lineColor": "black"
+                        },
+                        "font": {},
+                        "formatMask": null,
+                        "geometry": {
+                          "height": 0.0,
+                          "units": "inch",
+                          "verification": "unverified",
+                          "width": 3.937008,
+                          "x": 0.0,
+                          "y": 0.0
+                        },
+                        "name": "L_RULE",
+                        "printDirection": null,
+                        "sourceLocation": {
+                          "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/line",
+                          "line": 160
+                        },
+                        "sourceRef": null,
+                        "text": null,
+                        "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/L_RULE",
+                        "type": "line",
+                        "verification": "documented"
+                      },
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "attributes": {
+                              "name": "F_ORDER_HEADER",
+                              "source": "ORDER_STATUS"
+                            },
+                            "children": [],
+                            "colour": {},
+                            "font": {},
+                            "formatMask": null,
+                            "geometry": null,
+                            "name": "F_ORDER_HEADER",
+                            "printDirection": null,
+                            "sourceLocation": {
+                              "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/header/field",
+                              "line": 163
+                            },
+                            "sourceRef": "ORDER_STATUS",
+                            "text": null,
+                            "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/HEADER[1]/F_ORDER_HEADER",
+                            "type": "field",
+                            "verification": "documented"
+                          }
+                        ],
+                        "colour": {},
+                        "font": {},
+                        "formatMask": null,
+                        "geometry": null,
+                        "name": null,
+                        "printDirection": null,
+                        "sourceLocation": {
+                          "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/header",
+                          "line": 163
+                        },
+                        "sourceRef": null,
+                        "text": null,
+                        "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/HEADER[1]",
+                        "type": "header",
+                        "verification": "unverified"
+                      },
+                      {
+                        "attributes": {},
+                        "children": [
+                          {
+                            "attributes": {
+                              "name": "F_ORDER_FOOTER",
+                              "source": "CS_ORDER_TOTAL"
+                            },
+                            "children": [],
+                            "colour": {},
+                            "font": {},
+                            "formatMask": null,
+                            "geometry": null,
+                            "name": "F_ORDER_FOOTER",
+                            "printDirection": null,
+                            "sourceLocation": {
+                              "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/footer/field",
+                              "line": 164
+                            },
+                            "sourceRef": "CS_ORDER_TOTAL",
+                            "text": null,
+                            "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/FOOTER[1]/F_ORDER_FOOTER",
+                            "type": "field",
+                            "verification": "documented"
+                          }
+                        ],
+                        "colour": {},
+                        "font": {},
+                        "formatMask": null,
+                        "geometry": null,
+                        "name": null,
+                        "printDirection": null,
+                        "sourceLocation": {
+                          "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/footer",
+                          "line": 164
+                        },
+                        "sourceRef": null,
+                        "text": null,
+                        "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/FOOTER[1]",
+                        "type": "footer",
+                        "verification": "unverified"
+                      }
+                    ],
+                    "colour": {},
+                    "font": {},
+                    "formatMask": null,
+                    "geometry": {
+                      "height": 0.0,
+                      "units": "inch",
+                      "verification": "unverified",
+                      "width": 3.937008,
+                      "x": 0.0,
+                      "y": 0.0
+                    },
+                    "name": "R_ORDERS",
+                    "printDirection": "down",
+                    "sourceLocation": {
+                      "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame",
+                      "line": 152
+                    },
+                    "sourceRef": "G_ORDER",
+                    "text": null,
+                    "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS",
+                    "type": "repeatingFrame",
+                    "verification": "unverified"
+                  }
+                ],
+                "colour": {},
+                "font": {},
+                "formatMask": null,
+                "geometry": {
+                  "height": 0.5,
+                  "units": "inch",
+                  "verification": "unverified",
+                  "width": 7.0,
+                  "x": 1.0,
+                  "y": 2.0
+                },
+                "name": "R_CUSTOMERS",
+                "printDirection": "down",
+                "sourceLocation": {
+                  "elementPath": "/report/layout/section[2]/body/repeatingFrame",
+                  "line": 148
+                },
+                "sourceRef": "G_REGION",
+                "text": null,
+                "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS",
+                "type": "repeatingFrame",
+                "verification": "unverified"
+              }
+            ],
+            "colour": {},
+            "font": {},
+            "formatMask": null,
+            "geometry": {
+              "height": 0.5,
+              "units": "inch",
+              "verification": "unverified",
+              "width": 7.0,
+              "x": 1.0,
+              "y": 2.0
+            },
+            "name": null,
+            "printDirection": null,
+            "sourceLocation": {
+              "elementPath": "/report/layout/section[2]/body",
+              "line": 146
+            },
+            "sourceRef": null,
+            "text": null,
+            "traceId": "RPT-0007:LAYOUT[1]/main/BODY[1]",
+            "type": "body",
+            "verification": "unverified"
+          }
+        ],
+        "colour": {},
+        "font": {},
+        "formatMask": null,
+        "geometry": {
+          "height": 0.5,
+          "units": "inch",
+          "verification": "unverified",
+          "width": 7.0,
+          "x": 1.0,
+          "y": 2.0
+        },
+        "name": "main",
+        "printDirection": null,
+        "sourceLocation": {
+          "elementPath": "/report/layout/section[2]",
+          "line": 145
+        },
+        "sourceRef": null,
+        "text": null,
+        "traceId": "RPT-0007:LAYOUT[1]/main",
+        "type": "section",
+        "verification": "documented"
+      },
+      {
+        "attributes": {
+          "name": "footer"
+        },
+        "children": [
+          {
+            "attributes": {},
+            "children": [
+              {
+                "attributes": {
+                  "name": "F_PAGE_TOTAL",
+                  "source": "PAGE_TOTAL"
+                },
+                "children": [],
+                "colour": {},
+                "font": {},
+                "formatMask": null,
+                "geometry": null,
+                "name": "F_PAGE_TOTAL",
+                "printDirection": null,
+                "sourceLocation": {
+                  "elementPath": "/report/layout/section[3]/pageFooter/field",
+                  "line": 171
+                },
+                "sourceRef": "PAGE_TOTAL",
+                "text": null,
+                "traceId": "RPT-0007:LAYOUT[1]/footer/PAGEFOOTER[1]/F_PAGE_TOTAL",
+                "type": "field",
+                "verification": "documented"
+              }
+            ],
+            "colour": {},
+            "font": {},
+            "formatMask": null,
+            "geometry": null,
+            "name": null,
+            "printDirection": null,
+            "sourceLocation": {
+              "elementPath": "/report/layout/section[3]/pageFooter",
+              "line": 170
+            },
+            "sourceRef": null,
+            "text": null,
+            "traceId": "RPT-0007:LAYOUT[1]/footer/PAGEFOOTER[1]",
+            "type": "pageFooter",
+            "verification": "unverified"
+          }
+        ],
+        "colour": {},
+        "font": {},
+        "formatMask": null,
+        "geometry": null,
+        "name": "footer",
+        "printDirection": null,
+        "sourceLocation": {
+          "elementPath": "/report/layout/section[3]",
+          "line": 169
+        },
+        "sourceRef": null,
+        "text": null,
+        "traceId": "RPT-0007:LAYOUT[1]/footer",
+        "type": "section",
+        "verification": "documented"
+      }
+    ],
+    "sourceAttributes": {
+      "direction": "default",
+      "panelPrintOrder": "acrossDown"
+    }
+  },
+  "parameters": [
+    {
+      "dataType": "character",
+      "default": "OPEN",
+      "kind": "user",
+      "lov": {
+        "items": [],
+        "queryRef": "RPT-0007:DATA[1]/P_STATUS/LISTOFVALUES[1]/SELECTSTATEMENT[1]",
+        "restrictToList": true,
+        "sourceAttributes": {
+          "restrictToList": "yes"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/parameter[1]/listOfValues",
+          "line": 50
+        },
+        "sql": "\n          SELECT status_name FROM synthetic.synthetic_statuses\n        ",
+        "traceId": "RPT-0007:DATA[1]/P_STATUS/LISTOFVALUES[1]",
+        "type": "sql"
+      },
+      "multiValue": false,
+      "name": "P_STATUS",
+      "sourceAttributes": {
+        "datatype": "character",
+        "initialValue": "OPEN",
+        "name": "P_STATUS",
+        "validationTrigger": "P_STATUS_VALID"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/data/parameter[1]",
+        "line": 49
+      },
+      "traceId": "RPT-0007:DATA[1]/P_STATUS",
+      "validationTrigger": "P_STATUS_VALID"
+    },
+    {
+      "dataType": "character",
+      "default": null,
+      "kind": "user",
+      "lov": {
+        "items": [
+          {
+            "displayValue": "North",
+            "sourceAttributes": {
+              "displayValue": "North",
+              "value": "N"
+            },
+            "sourceLocation": {
+              "elementPath": "/report/data/parameter[2]/listOfValues/item[1]",
+              "line": 58
+            },
+            "traceId": "RPT-0007:DATA[1]/P_REGION/LISTOFVALUES[1]/ITEM[1]",
+            "value": "N"
+          },
+          {
+            "displayValue": "South",
+            "sourceAttributes": {
+              "displayValue": "South",
+              "value": "S"
+            },
+            "sourceLocation": {
+              "elementPath": "/report/data/parameter[2]/listOfValues/item[2]",
+              "line": 59
+            },
+            "traceId": "RPT-0007:DATA[1]/P_REGION/LISTOFVALUES[1]/ITEM[2]",
+            "value": "S"
+          }
+        ],
+        "queryRef": null,
+        "restrictToList": true,
+        "sourceAttributes": {
+          "restrictToList": "yes"
+        },
+        "sourceLocation": {
+          "elementPath": "/report/data/parameter[2]/listOfValues",
+          "line": 57
+        },
+        "sql": null,
+        "traceId": "RPT-0007:DATA[1]/P_REGION/LISTOFVALUES[1]",
+        "type": "static"
+      },
+      "multiValue": false,
+      "name": "P_REGION",
+      "sourceAttributes": {
+        "datatype": "character",
+        "name": "P_REGION"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/data/parameter[2]",
+        "line": 56
+      },
+      "traceId": "RPT-0007:DATA[1]/P_REGION",
+      "validationTrigger": null
+    },
+    {
+      "dataType": "number",
+      "default": null,
+      "kind": "user",
+      "lov": null,
+      "multiValue": false,
+      "name": "P_ORDER",
+      "sourceAttributes": {
+        "datatype": "number",
+        "name": "P_ORDER"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/data/userParameter",
+        "line": 62
+      },
+      "traceId": "RPT-0007:DATA[1]/P_ORDER",
+      "validationTrigger": null
+    },
+    {
+      "dataType": "character",
+      "default": null,
+      "kind": "system",
+      "lov": null,
+      "multiValue": false,
+      "name": "DESTYPE",
+      "sourceAttributes": {
+        "datatype": "character",
+        "name": "DESTYPE"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/data/systemParameter",
+        "line": 63
+      },
+      "traceId": "RPT-0007:DATA[1]/DESTYPE",
+      "validationTrigger": null
+    }
+  ],
+  "programUnits": [
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/CF_ARITHMETIC",
+      "kind": "function",
+      "name": "CF_ARITHMETIC",
+      "returnType": "number",
+      "sourceAttributes": {
+        "name": "CF_ARITHMETIC",
+        "returnType": "number"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[1]",
+        "line": 66
+      },
+      "text": "\n        function CF_ARITHMETIC return number is\n        begin\n          return :AMOUNT * 2 + 1;\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/CF_NVL",
+      "kind": "function",
+      "name": "CF_NVL",
+      "returnType": "number",
+      "sourceAttributes": {
+        "name": "CF_NVL",
+        "returnType": "number"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[2]",
+        "line": 74
+      },
+      "text": "\n        function CF_NVL return number is\n        begin\n          return NVL(:AMOUNT, 0);\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/CF_DECODE",
+      "kind": "function",
+      "name": "CF_DECODE",
+      "returnType": "number",
+      "sourceAttributes": {
+        "name": "CF_DECODE",
+        "returnType": "number"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[3]",
+        "line": 82
+      },
+      "text": "\n        function CF_DECODE return number is\n        begin\n          return DECODE(:ORDER_STATUS, 'OPEN', 1, 0);\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/CF_CASE",
+      "kind": "function",
+      "name": "CF_CASE",
+      "returnType": "number",
+      "sourceAttributes": {
+        "name": "CF_CASE",
+        "returnType": "number"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[4]",
+        "line": 90
+      },
+      "text": "\n        function CF_CASE return number is\n        begin\n          if :AMOUNT > 100 then return :AMOUNT; else return 0; end if;\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/CF_DATE_TEXT",
+      "kind": "function",
+      "name": "CF_DATE_TEXT",
+      "returnType": "character",
+      "sourceAttributes": {
+        "name": "CF_DATE_TEXT",
+        "returnType": "character"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[5]",
+        "line": 98
+      },
+      "text": "\n        function CF_DATE_TEXT return character is\n        begin\n          return TO_CHAR(SYSDATE, 'YYYY-MM-DD');\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/BEFORE_REPORT",
+      "kind": "function",
+      "name": "BEFORE_REPORT",
+      "returnType": "boolean",
+      "sourceAttributes": {
+        "name": "BEFORE_REPORT",
+        "returnType": "boolean"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[6]",
+        "line": 106
+      },
+      "text": "\n        function BEFORE_REPORT return boolean is\n        begin\n          return TRUE;\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/P_STATUS_VALID",
+      "kind": "function",
+      "name": "P_STATUS_VALID",
+      "returnType": "boolean",
+      "sourceAttributes": {
+        "name": "P_STATUS_VALID",
+        "returnType": "boolean"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[7]",
+        "line": 114
+      },
+      "text": "\n        function P_STATUS_VALID return boolean is\n        begin\n          return TRUE;\n        end;\n      "
+    },
+    {
+      "dependencies": [],
+      "id": "RPT-0007:PROGRAMUNITS[1]/F_AMOUNT_FORMAT",
+      "kind": "function",
+      "name": "F_AMOUNT_FORMAT",
+      "returnType": null,
+      "sourceAttributes": {
+        "name": "F_AMOUNT_FORMAT"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/programUnits/function[8]",
+        "line": 122
+      },
+      "text": "\n        function F_AMOUNT_FORMAT return boolean is\n        begin\n          SRW.SET_ATTR('VISIBLE', 'YES');\n          return TRUE;\n        end;\n      "
+    }
+  ],
+  "report": {
+    "attributes": {
+      "DTDVersion": "9.0.2.0.0",
+      "beforeReportTrigger": "BEFORE_REPORT",
+      "name": "SYNTHETIC_PHASE4"
+    },
+    "id": "RPT-0007",
+    "name": "SYNTHETIC_PHASE4",
+    "page": {
+      "height": 11.0,
+      "margins": {
+        "bottom": 0.5,
+        "left": 0.5,
+        "right": 0.5,
+        "top": 0.5
+      },
+      "orientation": "portrait",
+      "sourceAttributes": {
+        "bottomMargin": "1.27",
+        "height": "27.94",
+        "leftMargin": "1.27",
+        "orientation": "portrait",
+        "rightMargin": "1.27",
+        "topMargin": "1.27",
+        "unit": "cm",
+        "width": "21.59"
+      },
+      "sourceXml": "<paperLayout width=\"21.59\" height=\"27.94\" orientation=\"portrait\" unit=\"cm\" topMargin=\"1.27\" bottomMargin=\"1.27\" leftMargin=\"1.27\" rightMargin=\"1.27\"/>",
+      "units": "inch",
+      "verification": "unverified",
+      "width": 8.5
+    },
+    "source": {
+      "attributes": {
+        "DTDVersion": "9.0.2.0.0",
+        "beforeReportTrigger": "BEFORE_REPORT",
+        "name": "SYNTHETIC_PHASE4"
+      },
+      "dtdVersion": "9.0.2.0.0",
+      "format": "xml",
+      "path": "oracle-reports/phase4-complete.xml",
+      "sha256": "b5aab851256df5d4b85339cbb5587e8c144012540e23c8e01784124b65ff9a61"
+    },
+    "sourceLocation": {
+      "elementPath": "/report",
+      "line": 1
+    },
+    "units": "inch"
+  },
+  "triggers": [
+    {
+      "id": "RPT-0007:REPORT:beforeReportTrigger",
+      "kind": "beforeReport",
+      "objectRef": "SYNTHETIC_PHASE4",
+      "plsql": "\n        function BEFORE_REPORT return boolean is\n        begin\n          return TRUE;\n        end;\n      ",
+      "programUnitRef": "BEFORE_REPORT",
+      "sourceAttributes": {
+        "beforeReportTrigger": "BEFORE_REPORT"
+      },
+      "sourceLocation": {
+        "elementPath": "/report",
+        "line": 1
+      },
+      "status": "manual"
+    },
+    {
+      "id": "RPT-0007:DATA[1]/P_STATUS:validationTrigger",
+      "kind": "validation",
+      "objectRef": "P_STATUS",
+      "plsql": "\n        function P_STATUS_VALID return boolean is\n        begin\n          return TRUE;\n        end;\n      ",
+      "programUnitRef": "P_STATUS_VALID",
+      "sourceAttributes": {
+        "validationTrigger": "P_STATUS_VALID"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/data/parameter[1]",
+        "line": 49
+      },
+      "status": "manual"
+    },
+    {
+      "id": "RPT-0007:LAYOUT[1]/main/BODY[1]/R_CUSTOMERS/R_ORDERS/F_AMOUNT/ADVANCEDLAYOUT[1]:formatTrigger",
+      "kind": "format",
+      "objectRef": null,
+      "plsql": "\n        function F_AMOUNT_FORMAT return boolean is\n        begin\n          SRW.SET_ATTR('VISIBLE', 'YES');\n          return TRUE;\n        end;\n      ",
+      "programUnitRef": "F_AMOUNT_FORMAT",
+      "sourceAttributes": {
+        "formatTrigger": "F_AMOUNT_FORMAT"
+      },
+      "sourceLocation": {
+        "elementPath": "/report/layout/section[2]/body/repeatingFrame/repeatingFrame/field[2]/advancedLayout",
+        "line": 155
+      },
+      "status": "manual"
+    }
+  ],
+  "unknownElements": [
+    {
+      "findingId": "CRD-F-0002",
+      "line": 175,
+      "path": "/report/futureElement",
+      "xml": "<futureElement marker=\"preserve-this\"><futureChild>synthetic-only</futureChild></futureElement>"
+    },
+    {
+      "findingId": "CRD-F-0003",
+      "line": 175,
+      "path": "/report/futureElement/futureChild",
+      "xml": "<futureChild>synthetic-only</futureChild>"
+    }
+  ]
+}

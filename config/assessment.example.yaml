@@ -1,0 +1,34 @@
+version: 1
+# Initial rubric weights; calibrate them on a few of your own reports first.
+weights:
+  extra_query: 1
+  data_link: 2
+  extra_group_level: 1
+  simple_formula: 0.5
+  complex_formula: 3
+  regular_summary: 0.5
+  page_or_percent_summary: 2
+  placeholder: 3
+  lexical_parameter: 3
+  parameter_validation_trigger: 2
+  report_trigger: 2
+  between_pages_trigger: 4
+  simple_format_trigger: 1
+  complex_format_trigger: 3
+  program_unit: 1
+  attached_library: 3
+  matrix: 3
+  across_direction: 3
+  heavy_anchor: 3
+  chart: 3
+  subreport: 2
+  drillthrough: 2
+  distribution: 4
+band_thresholds:
+  low_max: 5
+  medium_max: 15
+  high_max: 30
+target_rules:
+  # Initial column-count heuristics; review these when you calibrate the weights.
+  few_columns_max: 5
+  many_columns_min: 8

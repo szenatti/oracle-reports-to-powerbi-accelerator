@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "a70adf40708852c68887",
+  "position": {
+    "x": 20.0,
+    "y": 650.0,
+    "z": 5000,
+    "height": 400,
+    "width": 1240,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "CUSTOMER_ID"
+                }
+              },
+              "queryRef": "Q_ORDERS.CUSTOMER_ID",
+              "nativeQueryRef": "CUSTOMER_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "ORDER_ID"
+                }
+              },
+              "queryRef": "Q_ORDERS.ORDER_ID",
+              "nativeQueryRef": "ORDER_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "ORDER_STATUS"
+                }
+              },
+              "queryRef": "Q_ORDERS.ORDER_STATUS",
+              "nativeQueryRef": "ORDER_STATUS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "AMOUNT"
+                }
+              },
+              "queryRef": "Q_ORDERS.AMOUNT",
+              "nativeQueryRef": "AMOUNT"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "CUSTOMER_ID"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "CUSTOMER_ID1"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "ORDER_ID"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "ORDER_STATUS"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "AMOUNT"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

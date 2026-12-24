@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "3bca34b018835d518607",
+  "position": {
+    "x": 20.0,
+    "y": 80.0,
+    "z": 2000,
+    "height": 90,
+    "width": 220,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "CS_REPORT_TOTAL"
+                }
+              },
+              "queryRef": "Q_ORDERS.CS_REPORT_TOTAL",
+              "nativeQueryRef": "CS_REPORT_TOTAL"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

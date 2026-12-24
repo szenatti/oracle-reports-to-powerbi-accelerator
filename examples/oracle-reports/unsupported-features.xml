@@ -1,0 +1,30 @@
+<report name="SYNTHETIC_UNSUPPORTED" DTDVersion="9.0.2.0.0"
+        beforeReportTrigger="BEFORE_REPORT"
+        betweenPagesTrigger="BETWEEN_PAGES">
+  <data>
+    <dataSource name="Q_ORDERS">
+      <select><![CDATA[
+        SELECT order_id FROM synthetic.synthetic_orders
+        WHERE &P_WHERE
+      ]]></select>
+    </dataSource>
+    <parameter name="P_WHERE" datatype="character"/>
+  </data>
+  <programUnits>
+    <procedure name="USER_EXIT_WRAPPER">
+      <textSource><![CDATA[
+        PROCEDURE USER_EXIT_WRAPPER IS
+        BEGIN
+          SRW.USER_EXIT('SYNTHETIC');
+        END;
+      ]]></textSource>
+    </procedure>
+  </programUnits>
+  <layout>
+    <section>
+      <body>
+        <mysteryObject name="SYNTHETIC_UNKNOWN"/>
+      </body>
+    </section>
+  </layout>
+</report>

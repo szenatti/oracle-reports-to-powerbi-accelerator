@@ -1,0 +1,20 @@
+table Q_ORDERS
+
+	column ORDER_ID
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ORDER_ID
+
+	column ORDER_STATUS
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ORDER_STATUS
+
+	partition Q_ORDERS = m
+		mode: import
+		source =
+				let
+				    Named = Oracle.Database(OracleServer, [Query = "SELECT order_id, order_status FROM synthetic.synthetic_orders"]),
+				    Source = Table.TransformColumnTypes(Named, {{"ORDER_ID", type number}, {"ORDER_STATUS", type text}})
+				in
+				    Source

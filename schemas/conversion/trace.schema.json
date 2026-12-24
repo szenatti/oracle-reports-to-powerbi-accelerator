@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "ConversionFindingRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[CP]-[0-9]{3,}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trace Id"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "ConversionFindingRecord",
+      "type": "object"
+    },
+    "StaticCheckRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "L0",
+            "L0_XSD",
+            "L0_SCHEMA",
+            "L1"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "StaticCheckRecord",
+      "type": "object"
+    },
+    "TraceComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Codes",
+          "type": "array"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "placement": {
+          "enum": [
+            "displayed",
+            "dataset",
+            "not_displayed",
+            "not_converted"
+          ],
+          "title": "Placement",
+          "type": "string"
+        },
+        "rdl_elements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rdl Elements",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "auto",
+            "manual",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trace_id": {
+          "title": "Trace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trace_id",
+        "kind",
+        "status",
+        "placement"
+      ],
+      "title": "TraceComponent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Maps every CRD component to its place in one generated paginated report.",
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/StaticCheckRecord"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/TraceComponent"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "crd_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Crd Sha256",
+      "type": "string"
+    },
+    "database_strategy": {
+      "title": "Database Strategy",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/ConversionFindingRecord"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "rdl_file": {
+      "title": "Rdl File",
+      "type": "string"
+    },
+    "rdl_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Rdl Sha256",
+      "type": "string"
+    },
+    "report_id": {
+      "pattern": "^RPT-[0-9]{4,8}$",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "report_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Report Name"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "static_checks": {
+      "additionalProperties": {
+        "enum": [
+          "pass",
+          "pass_with_warnings",
+          "fail",
+          "not_run"
+        ],
+        "type": "string"
+      },
+      "title": "Static Checks",
+      "type": "object"
+    },
+    "status_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "auto",
+          "manual",
+          "unsupported"
+        ]
+      },
+      "title": "Status Counts",
+      "type": "object"
+    },
+    "target": {
+      "const": "paginated",
+      "default": "paginated",
+      "title": "Target",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tool_version",
+    "report_id",
+    "database_strategy",
+    "crd_sha256",
+    "rdl_file",
+    "rdl_sha256",
+    "static_checks",
+    "status_counts",
+    "components",
+    "findings",
+    "checks"
+  ],
+  "title": "ConversionTrace",
+  "type": "object"
+}

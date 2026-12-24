@@ -1,0 +1,219 @@
+{
+  "$defs": {
+    "ConversionConfig": {
+      "additionalProperties": false,
+      "description": "Customer decisions that shape the generated reports.",
+      "properties": {
+        "default_page_size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageSize"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "language": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Language"
+        },
+        "profiles": {
+          "items": {
+            "$ref": "#/$defs/ProfileOverride"
+          },
+          "title": "Profiles",
+          "type": "array"
+        }
+      },
+      "title": "ConversionConfig",
+      "type": "object"
+    },
+    "DatabaseConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DatabaseStrategy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "DatabaseConfig",
+      "type": "object"
+    },
+    "DatabaseStrategy": {
+      "enum": [
+        "oracle-retained",
+        "azure-sql-mi",
+        "azure-sql-db",
+        "fabric-warehouse",
+        "fabric-lakehouse",
+        "offline-assessment"
+      ],
+      "title": "DatabaseStrategy",
+      "type": "string"
+    },
+    "PageSize": {
+      "enum": [
+        "letter",
+        "a4"
+      ],
+      "title": "PageSize",
+      "type": "string"
+    },
+    "ProfileOverride": {
+      "additionalProperties": false,
+      "description": "A per-report layout profile decision.",
+      "properties": {
+        "profile": {
+          "enum": [
+            "faithful",
+            "data-extract"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "report_id": {
+          "pattern": "^RPT-[0-9]{4,8}$",
+          "title": "Report Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id",
+        "profile",
+        "reason"
+      ],
+      "title": "ProfileOverride",
+      "type": "object"
+    },
+    "ReportTarget": {
+      "enum": [
+        "paginated",
+        "interactive",
+        "both"
+      ],
+      "title": "ReportTarget",
+      "type": "string"
+    },
+    "TargetOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "dashboard_requested": {
+          "default": false,
+          "title": "Dashboard Requested",
+          "type": "boolean"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "report_id": {
+          "pattern": "^RPT-[0-9]{4,8}$",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "enum": [
+                "paginated",
+                "interactive",
+                "both"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        }
+      },
+      "required": [
+        "report_id",
+        "reason"
+      ],
+      "title": "TargetOverride",
+      "type": "object"
+    },
+    "TargetsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "all_reports": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReportTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "overrides": {
+          "items": {
+            "$ref": "#/$defs/TargetOverride"
+          },
+          "title": "Overrides",
+          "type": "array"
+        }
+      },
+      "title": "TargetsConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conversion": {
+      "$ref": "#/$defs/ConversionConfig"
+    },
+    "database": {
+      "$ref": "#/$defs/DatabaseConfig"
+    },
+    "targets": {
+      "$ref": "#/$defs/TargetsConfig"
+    },
+    "version": {
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "title": "MigrationConfig",
+  "type": "object"
+}

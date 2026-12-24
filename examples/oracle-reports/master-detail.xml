@@ -1,0 +1,28 @@
+<report name="SYNTHETIC_MASTER_DETAIL" DTDVersion="9.0.2.0.0">
+  <data>
+    <dataSource name="Q_ORDERS" defaultGroupName="G_ORDERS">
+      <select><![CDATA[
+        SELECT order_id, customer_id FROM synthetic.synthetic_orders
+      ]]></select>
+      <group name="G_ORDERS">
+        <dataItem name="ORDER_ID" datatype="number"/>
+        <dataItem name="CUSTOMER_ID" datatype="number"/>
+      </group>
+    </dataSource>
+    <dataSource name="Q_LINES" defaultGroupName="G_LINES">
+      <select><![CDATA[
+        SELECT order_id AS order_id1, line_number, amount
+        FROM synthetic.synthetic_order_lines
+        WHERE order_id = :ORDER_ID
+      ]]></select>
+      <group name="G_LINES">
+        <dataItem name="ORDER_ID1" datatype="number"/>
+        <dataItem name="LINE_NUMBER" datatype="number"/>
+        <dataItem name="AMOUNT" datatype="number"/>
+      </group>
+    </dataSource>
+    <link name="L_ORDERS_LINES" parentGroup="G_ORDERS"
+          parentColumn="ORDER_ID" childQuery="Q_LINES"
+          childColumn="ORDER_ID1" condition="eq" sqlClause="where"/>
+  </data>
+</report>

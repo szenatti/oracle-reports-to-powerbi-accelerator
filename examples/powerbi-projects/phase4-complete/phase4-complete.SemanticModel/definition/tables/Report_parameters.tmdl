@@ -1,0 +1,24 @@
+table 'Report parameters'
+
+	column P_STATUS
+		dataType: string
+		summarizeBy: none
+		sourceColumn: P_STATUS
+
+	column P_REGION
+		dataType: string
+		summarizeBy: none
+		sourceColumn: P_REGION
+
+	column P_ORDER
+		dataType: double
+		summarizeBy: none
+		sourceColumn: P_ORDER
+
+	partition 'Report parameters' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [P_STATUS = nullable text, P_REGION = nullable text, P_ORDER = nullable number], {{P_STATUS, P_REGION, P_ORDER}})
+				in
+				    Source

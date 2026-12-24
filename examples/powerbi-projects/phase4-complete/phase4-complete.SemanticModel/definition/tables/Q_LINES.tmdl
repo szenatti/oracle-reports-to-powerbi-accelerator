@@ -1,0 +1,27 @@
+table Q_LINES
+
+	column ORDER_ID1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ORDER_ID1
+
+	column LINE_NUMBER
+		dataType: double
+		summarizeBy: none
+		sourceColumn: LINE_NUMBER
+
+	column AMOUNT1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: AMOUNT1
+
+	partition Q_LINES = m
+		mode: import
+		source =
+				let
+				    Lit = (value as any) as text => if value = null then "NULL" else if Value.Is(value, type datetime) then "TO_DATE('" & DateTime.ToText(value, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]) & "', 'YYYY-MM-DD HH24:MI:SS')" else if Value.Is(value, type date) then "TO_DATE('" & Date.ToText(value, [Format = "yyyy-MM-dd", Culture = "en-US"]) & "', 'YYYY-MM-DD')" else if Value.Is(value, type number) then "(" & Number.ToText(value, "R", "en-US") & ")" else if Value.Is(value, type logical) then (if value then "1" else "0") else "'" & Text.Replace(Text.From(value), "'", "''") & "'",
+				    Data = Oracle.Database(OracleServer, [Query = "SELECT order_id AS order_id1, line_number, amount AS amount1#(lf)        FROM synthetic.synthetic_order_lines#(lf)        WHERE order_id = " & Lit(P_ORDER)]),
+				    Named = Table.RenameColumns(Data, List.Zip({List.FirstN(Table.ColumnNames(Data), 3), {"ORDER_ID1", "LINE_NUMBER", "AMOUNT1"}})),
+				    Source = Table.TransformColumnTypes(Named, {{"ORDER_ID1", type number}, {"LINE_NUMBER", type number}, {"AMOUNT1", type number}})
+				in
+				    Source

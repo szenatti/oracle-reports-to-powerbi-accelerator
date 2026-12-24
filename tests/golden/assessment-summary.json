@@ -1,0 +1,58 @@
+[
+  {
+    "report_id": "RPT-0001",
+    "score": 0.0,
+    "band": "low",
+    "recommended_target": "paginated",
+    "selected_target": "paginated",
+    "reason_code": "TARGET_PRINT_NAME"
+  },
+  {
+    "report_id": "RPT-0002",
+    "score": 6.0,
+    "band": "medium",
+    "recommended_target": "interactive",
+    "selected_target": "interactive",
+    "reason_code": "TARGET_DEFAULT_INCONCLUSIVE"
+  },
+  {
+    "report_id": "RPT-0003",
+    "score": 21.0,
+    "band": "high",
+    "recommended_target": "both",
+    "selected_target": "both",
+    "reason_code": "TARGET_MIXED_SIGNALS"
+  },
+  {
+    "report_id": "RPT-0004",
+    "score": 33.0,
+    "band": "very_high",
+    "recommended_target": "interactive",
+    "selected_target": "interactive",
+    "reason_code": "TARGET_DEFAULT_INCONCLUSIVE"
+  },
+  {
+    "report_id": "RPT-0005",
+    "score": 0.0,
+    "band": "unsupported_redesign",
+    "recommended_target": "interactive",
+    "selected_target": "interactive",
+    "reason_code": "TARGET_DEFAULT_INCONCLUSIVE"
+  },
+  {
+    "report_id": "RPT-0006",
+    "score": null,
+    "band": "not_assessable",
+    "recommended_target": "interactive",
+    "selected_target": "interactive",
+    "reason_code": "TARGET_DEFAULT_INCONCLUSIVE"
+  },
+  {
+    "report_id": "RPT-0007",
+    "score": 3.0,
+    "band": "low",
+    "recommended_target": "interactive",
+    "selected_target": "interactive",
+    "reason_code": "TARGET_ANALYTIC_CHART"
+  }
+]

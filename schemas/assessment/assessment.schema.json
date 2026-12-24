@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "FactorScore": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "factor": {
+          "title": "Factor",
+          "type": "string"
+        },
+        "points": {
+          "title": "Points",
+          "type": "number"
+        }
+      },
+      "required": [
+        "factor",
+        "count",
+        "points"
+      ],
+      "title": "FactorScore",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assessable": {
+      "title": "Assessable",
+      "type": "boolean"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "automation": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Automation",
+      "type": "object"
+    },
+    "automation_assumption_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Automation Assumption Codes",
+      "type": "array"
+    },
+    "band": {
+      "title": "Band",
+      "type": "string"
+    },
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "business_logic_dependencies": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Business Logic Dependencies",
+      "type": "object"
+    },
+    "consolidation": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Consolidation",
+      "type": "object"
+    },
+    "dashboard_requested": {
+      "title": "Dashboard Requested",
+      "type": "boolean"
+    },
+    "database_dependencies": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Database Dependencies",
+      "type": "object"
+    },
+    "effort": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Effort",
+      "type": "object"
+    },
+    "excluded": {
+      "default": false,
+      "title": "Excluded",
+      "type": "boolean"
+    },
+    "factors": {
+      "items": {
+        "$ref": "#/$defs/FactorScore"
+      },
+      "title": "Factors",
+      "type": "array"
+    },
+    "manual_action_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Manual Action Codes",
+      "type": "array"
+    },
+    "not_assessable_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Not Assessable Code"
+    },
+    "override_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Override Reason"
+    },
+    "recommendation_code": {
+      "title": "Recommendation Code",
+      "type": "string"
+    },
+    "recommended_target": {
+      "title": "Recommended Target",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Score"
+    },
+    "selected_target": {
+      "title": "Selected Target",
+      "type": "string"
+    },
+    "selection_code": {
+      "title": "Selection Code",
+      "type": "string"
+    },
+    "source_file_hash": {
+      "title": "Source File Hash",
+      "type": "string"
+    },
+    "source_relative_path": {
+      "title": "Source Relative Path",
+      "type": "string"
+    },
+    "source_report_name": {
+      "title": "Source Report Name",
+      "type": "string"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "unsupported_features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported Features",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report_id",
+    "source_report_name",
+    "source_relative_path",
+    "source_file_hash",
+    "status",
+    "assessable",
+    "band",
+    "factors",
+    "blockers",
+    "unsupported_features",
+    "manual_action_codes",
+    "automation",
+    "automation_assumption_codes",
+    "database_dependencies",
+    "business_logic_dependencies",
+    "consolidation",
+    "recommended_target",
+    "selected_target",
+    "recommendation_code",
+    "selection_code",
+    "dashboard_requested",
+    "assumptions",
+    "effort"
+  ],
+  "title": "AssessmentResult",
+  "type": "object"
+}

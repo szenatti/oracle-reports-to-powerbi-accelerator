@@ -1,0 +1,16 @@
+* text=auto
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.rdl text eol=lf
+*.xml text eol=lf
+*.tmdl text eol=lf
+*.pbip text eol=lf
+*.pbir text eol=lf
+*.pbism text eol=lf
+*.platform text eol=lf
+examples/powerbi-projects/**/.gitignore text eol=lf

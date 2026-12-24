@@ -1,0 +1,1786 @@
+{
+  "$defs": {
+    "AttachedLibrary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sourceLocation"
+      ],
+      "title": "AttachedLibrary",
+      "type": "object"
+    },
+    "ColumnResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "derived",
+            "ambiguous",
+            "unresolved",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "tableRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tableref"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "ColumnResolution",
+      "type": "object"
+    },
+    "CrdFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "sourceLocation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "traceId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Traceid"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "CrdFinding",
+      "type": "object"
+    },
+    "DataGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "breakColumns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Breakcolumns",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "level": {
+          "default": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "queryRef": {
+          "title": "Queryref",
+          "type": "string"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "queryRef",
+        "sourceLocation"
+      ],
+      "title": "DataGroup",
+      "type": "object"
+    },
+    "DataItem": {
+      "additionalProperties": false,
+      "properties": {
+        "dataType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datatype"
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expression"
+        },
+        "groupRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Groupref"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "selectColumnRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectcolumnref"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sourceLocation"
+      ],
+      "title": "DataItem",
+      "type": "object"
+    },
+    "DataLink": {
+      "additionalProperties": false,
+      "properties": {
+        "childColumn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the child column; null when unresolved.",
+          "title": "Childcolumn"
+        },
+        "childQuery": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the child query; null when unresolved.",
+          "title": "Childquery"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "parentColumn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the parent column; null when unresolved.",
+          "title": "Parentcolumn"
+        },
+        "parentGroup": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the parent group; null when unresolved.",
+          "title": "Parentgroup"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "sqlClause": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sqlclause"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sourceLocation"
+      ],
+      "title": "DataLink",
+      "type": "object"
+    },
+    "DataModel": {
+      "additionalProperties": false,
+      "properties": {
+        "dataItems": {
+          "items": {
+            "$ref": "#/$defs/DataItem"
+          },
+          "title": "Dataitems",
+          "type": "array"
+        },
+        "derivedColumns": {
+          "items": {
+            "$ref": "#/$defs/DerivedColumn"
+          },
+          "title": "Derivedcolumns",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/DataGroup"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/DataLink"
+          },
+          "title": "Links",
+          "type": "array"
+        },
+        "queries": {
+          "items": {
+            "$ref": "#/$defs/Query"
+          },
+          "title": "Queries",
+          "type": "array"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        }
+      },
+      "title": "DataModel",
+      "type": "object"
+    },
+    "DerivedColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "compute": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Compute"
+        },
+        "dataType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datatype"
+        },
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function"
+        },
+        "groupRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Groupref"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "formula",
+            "summary",
+            "placeholder"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "plsql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plsql"
+        },
+        "reset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reset"
+        },
+        "resetRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the group a summary resets at, or the keyword report or page; null when unresolved.",
+          "title": "Resetref"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "sourceRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the column a summary aggregates; null when unresolved.",
+          "title": "Sourceref"
+        },
+        "translation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FormulaTranslation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "sourceLocation"
+      ],
+      "title": "DerivedColumn",
+      "type": "object"
+    },
+    "Feature": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "reasonCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Reason code of the linked formula, summary or placeholder column when the feature status is not auto.",
+          "title": "Reasoncode"
+        },
+        "status": {
+          "enum": [
+            "auto",
+            "manual",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "traceId": {
+          "title": "Traceid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "traceId",
+        "status"
+      ],
+      "title": "Feature",
+      "type": "object"
+    },
+    "FormulaTranslation": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Target-neutral expression tree; present only for auto formulas. See docs/common-report-definition.md for the node vocabulary.",
+          "title": "Expression"
+        },
+        "reasonCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoncode"
+        },
+        "ruleId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleid"
+        },
+        "status": {
+          "enum": [
+            "auto",
+            "manual",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "FormulaTranslation",
+      "type": "object"
+    },
+    "Geometry": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "units": {
+          "const": "inch",
+          "default": "inch",
+          "title": "Units",
+          "type": "string"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "documented",
+            "unverified"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y"
+        }
+      },
+      "title": "Geometry",
+      "type": "object"
+    },
+    "Layout": {
+      "additionalProperties": false,
+      "properties": {
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/LayoutNode"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        }
+      },
+      "title": "Layout",
+      "type": "object"
+    },
+    "LayoutNode": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/LayoutNode"
+          },
+          "title": "Children",
+          "type": "array"
+        },
+        "colour": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Colour",
+          "type": "object"
+        },
+        "font": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Font",
+          "type": "object"
+        },
+        "formatMask": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formatmask"
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Geometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "printDirection": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Printdirection"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "sourceRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceref"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "traceId": {
+          "title": "Traceid",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "documented",
+            "unverified"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "traceId",
+        "type",
+        "sourceLocation"
+      ],
+      "title": "LayoutNode",
+      "type": "object"
+    },
+    "ListOfValues": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/LovItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "queryRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Queryref"
+        },
+        "restrictToList": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Restricttolist"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql"
+        },
+        "traceId": {
+          "title": "Traceid",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "static",
+            "sql",
+            "unknown"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "traceId",
+        "type",
+        "sourceLocation"
+      ],
+      "title": "ListOfValues",
+      "type": "object"
+    },
+    "LovItem": {
+      "additionalProperties": false,
+      "properties": {
+        "displayValue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Displayvalue"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "traceId": {
+          "title": "Traceid",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "traceId",
+        "value",
+        "sourceLocation"
+      ],
+      "title": "LovItem",
+      "type": "object"
+    },
+    "PageMargins": {
+      "additionalProperties": false,
+      "properties": {
+        "bottom": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bottom"
+        },
+        "left": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left"
+        },
+        "right": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Right"
+        },
+        "top": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top"
+        }
+      },
+      "title": "PageMargins",
+      "type": "object"
+    },
+    "PageSetup": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "margins": {
+          "$ref": "#/$defs/PageMargins"
+        },
+        "orientation": {
+          "default": "unknown",
+          "enum": [
+            "portrait",
+            "landscape",
+            "unknown"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceXml": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourcexml"
+        },
+        "units": {
+          "const": "inch",
+          "default": "inch",
+          "title": "Units",
+          "type": "string"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "documented",
+            "unverified"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        }
+      },
+      "title": "PageSetup",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "properties": {
+        "dataType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datatype"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default"
+        },
+        "kind": {
+          "enum": [
+            "user",
+            "system"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lov": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ListOfValues"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "multiValue": {
+          "default": false,
+          "title": "Multivalue",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "traceId": {
+          "title": "Traceid",
+          "type": "string"
+        },
+        "validationTrigger": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validationtrigger"
+        }
+      },
+      "required": [
+        "traceId",
+        "name",
+        "kind",
+        "sourceLocation"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "ProgramUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "function",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "returnType": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Returntype"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "text",
+        "sourceLocation"
+      ],
+      "title": "ProgramUnit",
+      "type": "object"
+    },
+    "Query": {
+      "additionalProperties": false,
+      "properties": {
+        "bindReferences": {
+          "description": "Each distinct :name bind in the SQL, sorted by name, with its resolution.",
+          "items": {
+            "$ref": "#/$defs/QueryBindReference"
+          },
+          "title": "Bindreferences",
+          "type": "array"
+        },
+        "catalogueStatus": {
+          "default": "unavailable",
+          "enum": [
+            "resolved",
+            "partial",
+            "unavailable"
+          ],
+          "title": "Cataloguestatus",
+          "type": "string"
+        },
+        "columnResolutions": {
+          "items": {
+            "$ref": "#/$defs/ColumnResolution"
+          },
+          "title": "Columnresolutions",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "lexicalParams": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lexicalparams",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "parseStatus": {
+          "default": "empty",
+          "enum": [
+            "parsed",
+            "failed",
+            "empty"
+          ],
+          "title": "Parsestatus",
+          "type": "string"
+        },
+        "referencedColumns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Referencedcolumns",
+          "type": "array"
+        },
+        "selectedColumns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Selectedcolumns",
+          "type": "array"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "sourceType": {
+          "default": "select",
+          "title": "Sourcetype",
+          "type": "string"
+        },
+        "sql": {
+          "title": "Sql",
+          "type": "string"
+        },
+        "sqlSourceLocation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceLocation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tables": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "sql",
+        "sourceLocation"
+      ],
+      "title": "Query",
+      "type": "object"
+    },
+    "QueryBindReference": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "parameter",
+                "column"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What the bind names; null unless resolved.",
+          "title": "Kind"
+        },
+        "name": {
+          "description": "Bind name from the SQL, upper-cased, without the colon.",
+          "title": "Name",
+          "type": "string"
+        },
+        "queryRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For a column, trace ID of the query that owns its group; null for a parameter, a report-level column, or an unresolved or ambiguous bind.",
+          "title": "Queryref"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trace ID of the parameter or column; null unless resolved.",
+          "title": "Ref"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "status"
+      ],
+      "title": "QueryBindReference",
+      "type": "object"
+    },
+    "ReportMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "id": {
+          "pattern": "^RPT-[0-9]{4,8}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "page": {
+          "$ref": "#/$defs/PageSetup"
+        },
+        "source": {
+          "$ref": "#/$defs/ReportSource"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "units": {
+          "const": "inch",
+          "default": "inch",
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "source",
+        "sourceLocation"
+      ],
+      "title": "ReportMetadata",
+      "type": "object"
+    },
+    "ReportSource": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "dtdVersion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dtdversion"
+        },
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "format",
+        "sha256"
+      ],
+      "title": "ReportSource",
+      "type": "object"
+    },
+    "SourceLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "elementPath": {
+          "title": "Elementpath",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        }
+      },
+      "required": [
+        "elementPath"
+      ],
+      "title": "SourceLocation",
+      "type": "object"
+    },
+    "Trigger": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "objectRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objectref"
+        },
+        "plsql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plsql"
+        },
+        "programUnitRef": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Programunitref"
+        },
+        "sourceAttributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sourceattributes",
+          "type": "object"
+        },
+        "sourceLocation": {
+          "$ref": "#/$defs/SourceLocation"
+        },
+        "status": {
+          "default": "manual",
+          "enum": [
+            "auto",
+            "manual",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "sourceLocation"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    },
+    "UnknownElement": {
+      "additionalProperties": false,
+      "properties": {
+        "findingId": {
+          "title": "Findingid",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "xml": {
+          "title": "Xml",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "xml",
+        "findingId"
+      ],
+      "title": "UnknownElement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attachedLibraries": {
+      "items": {
+        "$ref": "#/$defs/AttachedLibrary"
+      },
+      "title": "Attachedlibraries",
+      "type": "array"
+    },
+    "crdVersion": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Crdversion",
+      "type": "string"
+    },
+    "dataModel": {
+      "$ref": "#/$defs/DataModel"
+    },
+    "features": {
+      "items": {
+        "$ref": "#/$defs/Feature"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/CrdFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "layout": {
+      "$ref": "#/$defs/Layout"
+    },
+    "parameters": {
+      "items": {
+        "$ref": "#/$defs/Parameter"
+      },
+      "title": "Parameters",
+      "type": "array"
+    },
+    "programUnits": {
+      "items": {
+        "$ref": "#/$defs/ProgramUnit"
+      },
+      "title": "Programunits",
+      "type": "array"
+    },
+    "report": {
+      "$ref": "#/$defs/ReportMetadata"
+    },
+    "triggers": {
+      "items": {
+        "$ref": "#/$defs/Trigger"
+      },
+      "title": "Triggers",
+      "type": "array"
+    },
+    "unknownElements": {
+      "items": {
+        "$ref": "#/$defs/UnknownElement"
+      },
+      "title": "Unknownelements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report"
+  ],
+  "title": "CommonReportDefinition",
+  "type": "object"
+}

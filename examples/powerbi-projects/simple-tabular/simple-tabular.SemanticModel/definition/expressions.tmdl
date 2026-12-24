@@ -1,0 +1,1 @@
+expression OracleServer = "SET_ORACLE_NET_SERVICE_NAME" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]

@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "DiscoveryOverride": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "include",
+            "exclude",
+            "flag"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "action",
+        "reason"
+      ],
+      "title": "DiscoveryOverride",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "max_similarity_bytes": {
+      "default": 1048576,
+      "maximum": 16777216,
+      "minimum": 1024,
+      "title": "Max Similarity Bytes",
+      "type": "integer"
+    },
+    "max_xml_bytes": {
+      "default": 16777216,
+      "maximum": 134217728,
+      "minimum": 1024,
+      "title": "Max Xml Bytes",
+      "type": "integer"
+    },
+    "max_xml_depth": {
+      "default": 128,
+      "maximum": 256,
+      "minimum": 8,
+      "title": "Max Xml Depth",
+      "type": "integer"
+    },
+    "near_duplicate_threshold": {
+      "default": 0.9,
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Near Duplicate Threshold",
+      "type": "number"
+    },
+    "overrides": {
+      "items": {
+        "$ref": "#/$defs/DiscoveryOverride"
+      },
+      "title": "Overrides",
+      "type": "array"
+    },
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "title": "DiscoveryConfig",
+  "type": "object"
+}

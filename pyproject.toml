@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ora2pbi"
+version = "0.1.0"
+description = "Local-first Oracle Reports to Power BI migration accelerator"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sergio Zenatti Filho" }]
+dependencies = [
+  "jsonschema>=4.23,<5",
+  "lxml>=5.3,<7",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0.2,<7",
+  "sqlglot>=26,<30",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.14,<2",
+  "pytest>=8.3,<10",
+  "ruff>=0.9,<1",
+  "types-PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+ora2pbi = "ora2pbi.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ora2pbi"]
+
+[tool.uv]
+# Copy packages instead of hard-linking them: on Windows, links between the uv cache and
+# a cloud-synced or filtered folder fail with "incompatible hardlinks" (os error 396).
+link-mode = "copy"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["ora2pbi"]
+strict = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["lxml", "sqlglot", "sqlglot.*", "jsonschema"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

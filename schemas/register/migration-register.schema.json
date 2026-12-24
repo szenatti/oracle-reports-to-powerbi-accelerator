@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "ConversionStatus": {
+      "enum": [
+        "pending",
+        "in_progress",
+        "done",
+        "failed",
+        "stale"
+      ],
+      "title": "ConversionStatus",
+      "type": "string"
+    },
+    "MigrationRegisterEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assessment Status"
+        },
+        "blockers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blockers",
+          "type": "array"
+        },
+        "complexity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Complexity"
+        },
+        "complexity_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Complexity Score"
+        },
+        "conversion_status": {
+          "$ref": "#/$defs/ConversionStatus",
+          "default": "pending"
+        },
+        "dashboard_requested": {
+          "default": false,
+          "title": "Dashboard Requested",
+          "type": "boolean"
+        },
+        "data_link_count": {
+          "default": 0,
+          "title": "Data Link Count",
+          "type": "integer"
+        },
+        "database_platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Database Platform"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "discovery_status": {
+          "default": "not_started",
+          "title": "Discovery Status",
+          "type": "string"
+        },
+        "error_details": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Details"
+        },
+        "feature_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Codes",
+          "type": "array"
+        },
+        "formula_count": {
+          "default": 0,
+          "title": "Formula Count",
+          "type": "integer"
+        },
+        "generated_report_location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generated Report Location"
+        },
+        "group_count": {
+          "default": 0,
+          "title": "Group Count",
+          "type": "integer"
+        },
+        "last_execution_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Execution Date"
+        },
+        "manual_actions_required": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manual Actions Required",
+          "type": "array"
+        },
+        "parameter_count": {
+          "default": 0,
+          "title": "Parameter Count",
+          "type": "integer"
+        },
+        "placeholder_count": {
+          "default": 0,
+          "title": "Placeholder Count",
+          "type": "integer"
+        },
+        "query_count": {
+          "default": 0,
+          "title": "Query Count",
+          "type": "integer"
+        },
+        "recommended_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recommended Target"
+        },
+        "report_id": {
+          "title": "Report Id",
+          "type": "string"
+        },
+        "selected_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Target"
+        },
+        "source_file_hash": {
+          "title": "Source File Hash",
+          "type": "string"
+        },
+        "source_files": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Files",
+          "type": "array"
+        },
+        "source_format": {
+          "title": "Source Format",
+          "type": "string"
+        },
+        "source_relative_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Relative Path"
+        },
+        "source_report_name": {
+          "title": "Source Report Name",
+          "type": "string"
+        },
+        "stale": {
+          "default": false,
+          "title": "Stale",
+          "type": "boolean"
+        },
+        "summary_count": {
+          "default": 0,
+          "title": "Summary Count",
+          "type": "integer"
+        },
+        "tool_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Version"
+        },
+        "trigger_count": {
+          "default": 0,
+          "title": "Trigger Count",
+          "type": "integer"
+        },
+        "unsupported_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unsupported Features",
+          "type": "array"
+        },
+        "validation_levels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Validation Levels",
+          "type": "object"
+        },
+        "validation_status": {
+          "$ref": "#/$defs/ValidationStatus",
+          "default": "not_run"
+        },
+        "wave": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wave"
+        }
+      },
+      "required": [
+        "report_id",
+        "source_report_name",
+        "source_format",
+        "source_file_hash"
+      ],
+      "title": "MigrationRegisterEntry",
+      "type": "object"
+    },
+    "ValidationStatus": {
+      "enum": [
+        "not_run",
+        "pass",
+        "pass_with_warnings",
+        "fail",
+        "not_verifiable"
+      ],
+      "title": "ValidationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "reports": {
+      "items": {
+        "$ref": "#/$defs/MigrationRegisterEntry"
+      },
+      "title": "Reports",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "title": "MigrationRegister",
+  "type": "object"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "phase4-complete"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4b595141-9666-57b7-b394-0bfc4cac3475"
+  }
+}

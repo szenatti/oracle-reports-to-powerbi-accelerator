@@ -1,0 +1,21 @@
+<report name="SYNTHETIC_GROUPED" DTDVersion="9.0.2.0.0">
+  <data>
+    <dataSource name="Q_ORDERS">
+      <select><![CDATA[
+        SELECT customer_id, order_id, amount
+        FROM synthetic.synthetic_orders
+      ]]></select>
+      <group name="G_CUSTOMER">
+        <dataItem name="CUSTOMER_ID" datatype="number"/>
+      </group>
+      <group name="G_ORDER">
+        <dataItem name="ORDER_ID" datatype="number"/>
+        <dataItem name="AMOUNT" datatype="number"/>
+        <summary name="CS_ORDER_TOTAL" source="AMOUNT" function="sum"
+                 reset="G_ORDER" compute="group"/>
+      </group>
+    </dataSource>
+    <summary name="CS_REPORT_TOTAL" source="AMOUNT" function="sum"
+             reset="report" compute="report"/>
+  </data>
+</report>

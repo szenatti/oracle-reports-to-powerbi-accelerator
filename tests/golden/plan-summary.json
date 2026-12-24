@@ -1,0 +1,19 @@
+{
+  "waves": [
+    {"wave": 1, "report_ids": ["RPT-0001", "RPT-0007"]},
+    {"wave": 2, "report_ids": ["RPT-0002"]},
+    {"wave": 3, "report_ids": ["RPT-0003", "RPT-0004", "RPT-0005"]}
+  ],
+  "quick_wins": ["RPT-0001", "RPT-0007"],
+  "high_risk_reports": ["RPT-0003", "RPT-0004", "RPT-0005"],
+  "business_clarification_reports": ["RPT-0003", "RPT-0004", "RPT-0006"],
+  "manual_redevelopment_reports": ["RPT-0005"],
+  "execution_order": [
+    "RPT-0001",
+    "RPT-0007",
+    "RPT-0002",
+    "RPT-0003",
+    "RPT-0004",
+    "RPT-0005"
+  ]
+}

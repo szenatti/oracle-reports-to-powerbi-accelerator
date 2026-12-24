@@ -1,0 +1,176 @@
+<report name="SYNTHETIC_PHASE4" DTDVersion="9.0.2.0.0" beforeReportTrigger="BEFORE_REPORT">
+  <data>
+    <dataSource name="Q_ORDERS" defaultGroupName="G_REGION">
+      <select><![CDATA[
+        SELECT order_id, customer_id, customer_id AS customer_id1, order_status, amount
+        FROM synthetic.synthetic_orders
+        WHERE order_status = :P_STATUS
+          AND order_id = &P_ORDER_FILTER
+      ]]></select>
+      <group name="G_REGION">
+        <dataItem name="CUSTOMER_ID" datatype="number"/>
+        <group name="G_CUSTOMER">
+          <dataItem name="CUSTOMER_ID1" datatype="number"/>
+          <group name="G_ORDER">
+            <dataItem name="ORDER_ID" datatype="number"/>
+            <dataItem name="ORDER_STATUS" datatype="character"/>
+            <dataItem name="AMOUNT" datatype="number"/>
+            <formula name="CF_ARITHMETIC" source="CF_ARITHMETIC" datatype="number"/>
+            <formula name="CF_NVL" source="CF_NVL" datatype="number"/>
+            <formula name="CF_DECODE" source="CF_DECODE" datatype="number"/>
+            <formula name="CF_CASE" source="CF_CASE" datatype="number"/>
+            <formula name="CF_DATE_TEXT" source="CF_DATE_TEXT" datatype="character"/>
+            <summary name="CS_ORDER_TOTAL" source="AMOUNT" function="sum"
+                     reset="G_ORDER" compute="group"/>
+            <summary name="CS_REPORT_TOTAL" source="AMOUNT" function="sum"
+                     reset="report" compute="report"/>
+            <summary name="CS_UNKNOWN" source="AMOUNT" function="median"
+                     reset="report" compute="report"/>
+            <placeholder name="CP_REVIEW" datatype="character"/>
+          </group>
+        </group>
+      </group>
+    </dataSource>
+    <dataSource name="Q_LINES" defaultGroupName="G_LINES">
+      <select><![CDATA[
+        SELECT order_id AS order_id1, line_number, amount AS amount1
+        FROM synthetic.synthetic_order_lines
+        WHERE order_id = :P_ORDER
+      ]]></select>
+      <group name="G_LINES">
+        <dataItem name="ORDER_ID1" datatype="number"/>
+        <dataItem name="LINE_NUMBER" datatype="number"/>
+        <dataItem name="AMOUNT1" datatype="number"/>
+      </group>
+    </dataSource>
+    <link name="L_ORDERS_LINES" parentGroup="G_ORDER" parentColumn="ORDER_ID"
+          childQuery="Q_LINES" childColumn="ORDER_ID1" condition="eq" sqlClause="where"/>
+    <parameter name="P_STATUS" datatype="character" initialValue="OPEN"
+               validationTrigger="P_STATUS_VALID">
+      <listOfValues restrictToList="yes">
+        <selectStatement><![CDATA[
+          SELECT status_name FROM synthetic.synthetic_statuses
+        ]]></selectStatement>
+      </listOfValues>
+    </parameter>
+    <parameter name="P_REGION" datatype="character">
+      <listOfValues restrictToList="yes">
+        <item value="N" displayValue="North"/>
+        <item value="S" displayValue="South"/>
+      </listOfValues>
+    </parameter>
+    <userParameter name="P_ORDER" datatype="number"/>
+    <systemParameter name="DESTYPE" datatype="character"/>
+  </data>
+  <programUnits>
+    <function name="CF_ARITHMETIC" returnType="number">
+      <textSource><![CDATA[
+        function CF_ARITHMETIC return number is
+        begin
+          return :AMOUNT * 2 + 1;
+        end;
+      ]]></textSource>
+    </function>
+    <function name="CF_NVL" returnType="number">
+      <textSource><![CDATA[
+        function CF_NVL return number is
+        begin
+          return NVL(:AMOUNT, 0);
+        end;
+      ]]></textSource>
+    </function>
+    <function name="CF_DECODE" returnType="number">
+      <textSource><![CDATA[
+        function CF_DECODE return number is
+        begin
+          return DECODE(:ORDER_STATUS, 'OPEN', 1, 0);
+        end;
+      ]]></textSource>
+    </function>
+    <function name="CF_CASE" returnType="number">
+      <textSource><![CDATA[
+        function CF_CASE return number is
+        begin
+          if :AMOUNT > 100 then return :AMOUNT; else return 0; end if;
+        end;
+      ]]></textSource>
+    </function>
+    <function name="CF_DATE_TEXT" returnType="character">
+      <textSource><![CDATA[
+        function CF_DATE_TEXT return character is
+        begin
+          return TO_CHAR(SYSDATE, 'YYYY-MM-DD');
+        end;
+      ]]></textSource>
+    </function>
+    <function name="BEFORE_REPORT" returnType="boolean">
+      <textSource><![CDATA[
+        function BEFORE_REPORT return boolean is
+        begin
+          return TRUE;
+        end;
+      ]]></textSource>
+    </function>
+    <function name="P_STATUS_VALID" returnType="boolean">
+      <textSource><![CDATA[
+        function P_STATUS_VALID return boolean is
+        begin
+          return TRUE;
+        end;
+      ]]></textSource>
+    </function>
+    <function name="F_AMOUNT_FORMAT">
+      <textSource><![CDATA[
+        function F_AMOUNT_FORMAT return boolean is
+        begin
+          SRW.SET_ATTR('VISIBLE', 'YES');
+          return TRUE;
+        end;
+      ]]></textSource>
+    </function>
+  </programUnits>
+  <attachedLibraries>
+    <attachedLibrary name="SYNTHETIC_COMMON"/>
+  </attachedLibraries>
+  <paperLayout width="21.59" height="27.94" orientation="portrait"
+               unit="cm" topMargin="1.27" bottomMargin="1.27"
+               leftMargin="1.27" rightMargin="1.27"/>
+  <layout panelPrintOrder="acrossDown" direction="default">
+    <section name="header">
+      <pageHeader>
+        <field name="F_PAGE_NUMBER" source="PAGE_NUMBER" formatMask="999"/>
+        <field name="F_HEADER_DATE" source="SYSDATE" formatMask="DD-MON-YYYY"/>
+      </pageHeader>
+    </section>
+    <section name="main">
+      <body>
+        <margin top="1.27" left="1.27" bottom="1.27" right="1.27"/>
+        <repeatingFrame name="R_CUSTOMERS" source="G_REGION" printDirection="down">
+          <geometryInfo x="2.54" y="5.08" width="17.78" height="1.27" unit="cm"/>
+          <field name="F_CUSTOMER" source="CUSTOMER_ID" font="Arial"
+                 fontSize="10" fontStyle="bold" textColor="blue"/>
+          <repeatingFrame name="R_ORDERS" source="G_ORDER" printDirection="down">
+            <field name="F_ORDER" source="ORDER_ID"/>
+            <field name="F_AMOUNT" source="AMOUNT" formatMask="FM999G999D00">
+              <advancedLayout formatTrigger="F_AMOUNT_FORMAT"/>
+            </field>
+            <boilerplate name="B_LABEL">
+              <textSegment><string>Synthetic order total</string></textSegment>
+            </boilerplate>
+            <line name="L_RULE" lineColor="black">
+              <geometryInfo x="0" y="0" width="10" height="0" unit="cm"/>
+            </line>
+            <header><field name="F_ORDER_HEADER" source="ORDER_STATUS"/></header>
+            <footer><field name="F_ORDER_FOOTER" source="CS_ORDER_TOTAL"/></footer>
+          </repeatingFrame>
+        </repeatingFrame>
+      </body>
+    </section>
+    <section name="footer">
+      <pageFooter>
+        <field name="F_PAGE_TOTAL" source="PAGE_TOTAL"/>
+      </pageFooter>
+    </section>
+  </layout>
+  <futureElement marker="preserve-this"><futureChild>synthetic-only</futureChild></futureElement>
+</report>

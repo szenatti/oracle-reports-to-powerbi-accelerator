@@ -1,0 +1,26 @@
+<report name="SYNTHETIC_FORMULA" DTDVersion="9.0.2.0.0"
+        beforeReportTrigger="BEFORE_REPORT">
+  <data>
+    <dataSource name="Q_ORDERS">
+      <select><![CDATA[
+        SELECT order_id, amount FROM synthetic.synthetic_orders
+      ]]></select>
+      <group name="G_ORDERS">
+        <dataItem name="ORDER_ID" datatype="number"/>
+        <dataItem name="AMOUNT" datatype="number"/>
+        <formula name="CF_TAX" source="CF_TAX_FORMULA" datatype="number"/>
+        <placeholder name="CP_REVIEW_NOTE" datatype="character"/>
+      </group>
+    </dataSource>
+  </data>
+  <programUnits>
+    <function name="CF_TAX_FORMULA" returnType="number">
+      <textSource><![CDATA[
+        FUNCTION CF_TAX_FORMULA RETURN NUMBER IS
+        BEGIN
+          RETURN :AMOUNT * 0.1;
+        END;
+      ]]></textSource>
+    </function>
+  </programUnits>
+</report>

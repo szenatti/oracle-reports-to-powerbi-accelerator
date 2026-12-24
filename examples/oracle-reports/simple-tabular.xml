@@ -1,0 +1,21 @@
+<report name="SYNTHETIC_SIMPLE" DTDVersion="9.0.2.0.0">
+  <data>
+    <dataSource name="Q_ORDERS" defaultGroupName="G_ORDERS">
+      <select><![CDATA[
+        SELECT order_id, order_status FROM synthetic.synthetic_orders
+      ]]></select>
+      <group name="G_ORDERS">
+        <dataItem name="ORDER_ID" datatype="number"/>
+        <dataItem name="ORDER_STATUS" datatype="character"/>
+      </group>
+    </dataSource>
+  </data>
+  <layout>
+    <section name="main">
+      <repeatingFrame name="R_ORDERS" source="G_ORDERS" printDirection="down">
+        <field name="F_ORDER_ID" source="ORDER_ID"/>
+        <field name="F_ORDER_STATUS" source="ORDER_STATUS"/>
+      </repeatingFrame>
+    </section>
+  </layout>
+</report>

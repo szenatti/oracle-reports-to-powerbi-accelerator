@@ -1,0 +1,341 @@
+{
+  "$defs": {
+    "CoveredSource": {
+      "additionalProperties": false,
+      "properties": {
+        "report_id": {
+          "pattern": "^RPT-[0-9]{4,8}$",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id",
+        "source_path"
+      ],
+      "title": "CoveredSource",
+      "type": "object"
+    },
+    "MigrationWave": {
+      "additionalProperties": false,
+      "properties": {
+        "rationale_code": {
+          "title": "Rationale Code",
+          "type": "string"
+        },
+        "report_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Report Ids",
+          "type": "array"
+        },
+        "wave": {
+          "title": "Wave",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "wave",
+        "report_ids",
+        "rationale_code"
+      ],
+      "title": "MigrationWave",
+      "type": "object"
+    },
+    "PlanDependency": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on_report_id": {
+          "title": "Depends On Report Id",
+          "type": "string"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "report_id": {
+          "title": "Report Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_id",
+        "depends_on_report_id",
+        "reason_code"
+      ],
+      "title": "PlanDependency",
+      "type": "object"
+    },
+    "PlanReport": {
+      "additionalProperties": false,
+      "properties": {
+        "assessment_status": {
+          "title": "Assessment Status",
+          "type": "string"
+        },
+        "clarification_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Clarification Codes",
+          "type": "array"
+        },
+        "complexity_band": {
+          "title": "Complexity Band",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "excluded": {
+          "default": false,
+          "title": "Excluded",
+          "type": "boolean"
+        },
+        "manual_redevelopment_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Manual Redevelopment Codes",
+          "type": "array"
+        },
+        "report_id": {
+          "pattern": "^RPT-[0-9]{4,8}$",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "risk_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risk Codes",
+          "type": "array"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "shared_query_reports": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Query Reports",
+          "type": "array"
+        },
+        "shared_table_reports": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shared Table Reports",
+          "type": "array"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "testing_levels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Testing Levels",
+          "type": "array"
+        },
+        "wave": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wave"
+        }
+      },
+      "required": [
+        "report_id",
+        "assessment_status",
+        "complexity_band",
+        "target"
+      ],
+      "title": "PlanReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "business_clarification_reports": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Business Clarification Reports",
+      "type": "array"
+    },
+    "consolidation_candidates": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Consolidation Candidates",
+      "type": "array"
+    },
+    "covered_sources": {
+      "items": {
+        "$ref": "#/$defs/CoveredSource"
+      },
+      "title": "Covered Sources",
+      "type": "array"
+    },
+    "database_strategy": {
+      "title": "Database Strategy",
+      "type": "string"
+    },
+    "default_target": {
+      "title": "Default Target",
+      "type": "string"
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/PlanDependency"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "execution_order": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Execution Order",
+      "type": "array"
+    },
+    "high_risk_reports": {
+      "items": {
+        "type": "string"
+      },
+      "title": "High Risk Reports",
+      "type": "array"
+    },
+    "manual_redevelopment_reports": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Manual Redevelopment Reports",
+      "type": "array"
+    },
+    "outstanding_decisions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Outstanding Decisions",
+      "type": "array"
+    },
+    "quick_wins": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Quick Wins",
+      "type": "array"
+    },
+    "reports": {
+      "items": {
+        "$ref": "#/$defs/PlanReport"
+      },
+      "title": "Reports",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "shared_model_candidates": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Shared Model Candidates",
+      "type": "array"
+    },
+    "stated_target": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stated Target"
+    },
+    "testing_requirements": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Testing Requirements",
+      "type": "object"
+    },
+    "waves": {
+      "items": {
+        "$ref": "#/$defs/MigrationWave"
+      },
+      "title": "Waves",
+      "type": "array"
+    }
+  },
+  "required": [
+    "database_strategy",
+    "default_target",
+    "waves",
+    "dependencies",
+    "shared_model_candidates",
+    "quick_wins",
+    "high_risk_reports",
+    "business_clarification_reports",
+    "consolidation_candidates",
+    "manual_redevelopment_reports",
+    "execution_order",
+    "testing_requirements",
+    "outstanding_decisions",
+    "reports",
+    "covered_sources"
+  ],
+  "title": "MigrationPlan",
+  "type": "object"
+}

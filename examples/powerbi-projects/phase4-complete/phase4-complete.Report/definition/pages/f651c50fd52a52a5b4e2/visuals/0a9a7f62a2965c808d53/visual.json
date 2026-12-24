@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0a9a7f62a2965c808d53",
+  "position": {
+    "x": 20.0,
+    "y": 1070.0,
+    "z": 6000,
+    "height": 400,
+    "width": 1240,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_LINES"
+                    }
+                  },
+                  "Property": "ORDER_ID1"
+                }
+              },
+              "queryRef": "Q_LINES.ORDER_ID1",
+              "nativeQueryRef": "ORDER_ID1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_LINES"
+                    }
+                  },
+                  "Property": "LINE_NUMBER"
+                }
+              },
+              "queryRef": "Q_LINES.LINE_NUMBER",
+              "nativeQueryRef": "LINE_NUMBER"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_LINES"
+                    }
+                  },
+                  "Property": "AMOUNT1"
+                }
+              },
+              "queryRef": "Q_LINES.AMOUNT1",
+              "nativeQueryRef": "AMOUNT1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_LINES"
+                  }
+                },
+                "Property": "ORDER_ID1"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_LINES"
+                  }
+                },
+                "Property": "LINE_NUMBER"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_LINES"
+                  }
+                },
+                "Property": "AMOUNT1"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

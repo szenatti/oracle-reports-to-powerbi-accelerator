@@ -1,0 +1,7 @@
+expression OracleServer = "SET_ORACLE_NET_SERVICE_NAME" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+expression P_STATUS = "OPEN" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = false]
+
+expression P_REGION = null meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = false, List = {"N", "S"}]
+
+expression P_ORDER = null meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = false]

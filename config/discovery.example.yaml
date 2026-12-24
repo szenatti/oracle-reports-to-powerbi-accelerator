@@ -1,0 +1,7 @@
+version: 1
+near_duplicate_threshold: 0.9
+max_similarity_bytes: 1048576
+max_xml_bytes: 16777216
+max_xml_depth: 128
+# Customer decisions belong in the ignored local config/discovery.yaml file.
+overrides: []

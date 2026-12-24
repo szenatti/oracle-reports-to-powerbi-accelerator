@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9e5bce72f03554789426",
+  "position": {
+    "x": 20.0,
+    "y": 80.0,
+    "z": 2000,
+    "height": 400,
+    "width": 1240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "ORDER_ID"
+                }
+              },
+              "queryRef": "Q_ORDERS.ORDER_ID",
+              "nativeQueryRef": "ORDER_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "ORDER_STATUS"
+                }
+              },
+              "queryRef": "Q_ORDERS.ORDER_STATUS",
+              "nativeQueryRef": "ORDER_STATUS"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "ORDER_ID"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Q_ORDERS"
+                  }
+                },
+                "Property": "ORDER_STATUS"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

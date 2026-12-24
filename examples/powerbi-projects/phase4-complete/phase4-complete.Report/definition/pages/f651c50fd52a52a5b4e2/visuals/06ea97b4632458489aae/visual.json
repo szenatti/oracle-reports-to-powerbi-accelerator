@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "06ea97b4632458489aae",
+  "position": {
+    "x": 20.0,
+    "y": 330.0,
+    "z": 4000,
+    "height": 300,
+    "width": 1240,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "CUSTOMER_ID"
+                }
+              },
+              "queryRef": "Q_ORDERS.CUSTOMER_ID",
+              "nativeQueryRef": "CUSTOMER_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "CUSTOMER_ID1"
+                }
+              },
+              "queryRef": "Q_ORDERS.CUSTOMER_ID1",
+              "nativeQueryRef": "CUSTOMER_ID1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "ORDER_ID"
+                }
+              },
+              "queryRef": "Q_ORDERS.ORDER_ID",
+              "nativeQueryRef": "ORDER_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "ORDER_STATUS"
+                }
+              },
+              "queryRef": "Q_ORDERS.ORDER_STATUS",
+              "nativeQueryRef": "ORDER_STATUS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "AMOUNT"
+                }
+              },
+              "queryRef": "Q_ORDERS.AMOUNT",
+              "nativeQueryRef": "AMOUNT"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Q_ORDERS"
+                    }
+                  },
+                  "Property": "CS_ORDER_TOTAL"
+                }
+              },
+              "queryRef": "Q_ORDERS.CS_ORDER_TOTAL",
+              "nativeQueryRef": "CS_ORDER_TOTAL"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,34 @@
+version: 1
+database:
+  # null means not decided: `ora2pbi configure --defaults` sets oracle-retained.
+  # The database the converted reports will read; this toolkit never migrates
+  # databases or translates SQL. oracle-retained keeps the Oracle SQL as written.
+  # SQL Server options (azure-sql-mi, azure-sql-db, fabric-warehouse,
+  # fabric-lakehouse) assume the database was migrated with oracle-to-tsql:
+  # https://github.com/szenatti/oracle-to-tsql. Also: offline-assessment.
+  strategy: null
+targets:
+  # One target for every report: paginated, interactive or both. null lets the
+  # assessment choose for each report. Set by `ora2pbi configure --target`.
+  all_reports: null
+  # Used when the assessment chooses and is inconclusive: paginated, interactive
+  # or both. null means not decided: --defaults sets paginated.
+  default: null
+  # Optional per-report decisions, which win over all_reports; target is independent of the dashboard flag.
+  # Example: {report_id: RPT-0001, target: paginated, dashboard_requested: false, reason: "Reviewed format requirement"}
+  overrides: []
+conversion:
+  # Report language for number, currency and date formats, for example en-AU.
+  # Oracle Reports XML stores no language. null means not decided: --defaults
+  # sets this computer's language, else en-US, which is also used until set.
+  language: null
+  # Page size when an Oracle report does not set one: letter or a4. The export
+  # omits a size left at Oracle's 8.5 x 11 in default, which letter reproduces.
+  # null means not decided: --defaults sets letter, also used until it is set.
+  default_page_size: null
+  # Optional per-report layout profiles: faithful (the default) reproduces the
+  # Oracle paper layout; data-extract lays out every data-model column, as
+  # Oracle's DESFORMAT=DELIMITEDDATA output does, on a page wide enough for
+  # every column. Used only when the user asks; confirm against an Oracle CSV.
+  # Example: {report_id: RPT-0003, profile: data-extract, reason: "Run as CSV extract"}
+  profiles: []

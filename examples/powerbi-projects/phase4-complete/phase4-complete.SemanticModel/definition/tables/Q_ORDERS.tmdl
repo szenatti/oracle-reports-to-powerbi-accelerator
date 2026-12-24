@@ -1,0 +1,59 @@
+table Q_ORDERS
+
+	measure CS_ORDER_TOTAL = SUM('Q_ORDERS'[AMOUNT])
+		formatString: ###,###.00
+
+	measure CS_REPORT_TOTAL = SUM('Q_ORDERS'[AMOUNT])
+		formatString: ###,###.00
+
+	column CUSTOMER_ID
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+	column CUSTOMER_ID1
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID1
+
+	column ORDER_ID
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ORDER_ID
+
+	column ORDER_STATUS
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ORDER_STATUS
+
+	column AMOUNT
+		dataType: double
+		formatString: ###,###.00
+		summarizeBy: none
+		sourceColumn: AMOUNT
+
+	column CF_ARITHMETIC = ('Q_ORDERS'[AMOUNT] * 2) + 1
+		summarizeBy: none
+
+	column CF_NVL = COALESCE('Q_ORDERS'[AMOUNT], 0)
+		summarizeBy: none
+
+	column CF_DECODE = SWITCH(TRUE(), NOT ISBLANK('Q_ORDERS'[ORDER_STATUS]) && 'Q_ORDERS'[ORDER_STATUS] = "OPEN", 1, 0)
+		summarizeBy: none
+
+	column CF_CASE = SWITCH(TRUE(), NOT ISBLANK('Q_ORDERS'[AMOUNT]) && 'Q_ORDERS'[AMOUNT] > 100, 'Q_ORDERS'[AMOUNT], 0)
+		summarizeBy: none
+
+	column CF_DATE_TEXT = IF(ISBLANK(NOW()), BLANK(), FORMAT(NOW(), "yyyy-MM-dd"))
+		summarizeBy: none
+
+	partition Q_ORDERS = m
+		mode: import
+		source =
+				let
+				    Lit = (value as any) as text => if value = null then "NULL" else if Value.Is(value, type datetime) then "TO_DATE('" & DateTime.ToText(value, [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]) & "', 'YYYY-MM-DD HH24:MI:SS')" else if Value.Is(value, type date) then "TO_DATE('" & Date.ToText(value, [Format = "yyyy-MM-dd", Culture = "en-US"]) & "', 'YYYY-MM-DD')" else if Value.Is(value, type number) then "(" & Number.ToText(value, "R", "en-US") & ")" else if Value.Is(value, type logical) then (if value then "1" else "0") else "'" & Text.Replace(Text.From(value), "'", "''") & "'",
+				    Data = Oracle.Database(OracleServer, [Query = "SELECT order_id, customer_id, customer_id AS customer_id1, order_status, amount#(lf)        FROM synthetic.synthetic_orders#(lf)        WHERE order_status = " & Lit(P_STATUS) & "#(lf)          AND order_id = &P_ORDER_FILTER"]),
+				    Named = Table.RenameColumns(Data, List.Zip({List.FirstN(Table.ColumnNames(Data), 5), {"ORDER_ID", "CUSTOMER_ID", "CUSTOMER_ID1", "ORDER_STATUS", "AMOUNT"}})),
+				    Source = Table.TransformColumnTypes(Named, {{"CUSTOMER_ID", type number}, {"CUSTOMER_ID1", type number}, {"ORDER_ID", type number}, {"ORDER_STATUS", type text}, {"AMOUNT", type number}})
+				in
+				    Source

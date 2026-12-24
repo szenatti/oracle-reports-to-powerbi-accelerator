@@ -1,0 +1,42 @@
+# Customer workspaces; retain only zero-byte placeholders.
+/input/**
+!/input/**/
+!/input/**/.gitkeep
+/output/**
+!/output/**/
+!/output/**/.gitkeep
+
+# Local configuration and credentials.
+.env*
+config/*.yaml
+config/*.yml
+!config/*.example.yaml
+.mcp.local.json
+*.pem
+*.p12
+*.pfx
+*.key
+*.ora
+*.wallet
+*.dmp
+*.pbix
+*.pbit
+
+# Python and tooling.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Editor and operating-system files.
+.DS_Store
+Thumbs.db
+
+# Local tool cache (downloaded RDL and Power BI project schemas); never commit it.
+.ora2pbi/

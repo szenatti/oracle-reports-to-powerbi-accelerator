@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "TargetRuleConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "few_columns_max": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Few Columns Max",
+          "type": "integer"
+        },
+        "many_columns_min": {
+          "default": 8,
+          "minimum": 1,
+          "title": "Many Columns Min",
+          "type": "integer"
+        }
+      },
+      "title": "TargetRuleConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "band_thresholds": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "propertyNames": {
+        "enum": [
+          "low_max",
+          "medium_max",
+          "high_max"
+        ]
+      },
+      "title": "Band Thresholds",
+      "type": "object"
+    },
+    "target_rules": {
+      "$ref": "#/$defs/TargetRuleConfig"
+    },
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "weights": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "propertyNames": {
+        "enum": [
+          "extra_query",
+          "data_link",
+          "extra_group_level",
+          "simple_formula",
+          "complex_formula",
+          "regular_summary",
+          "page_or_percent_summary",
+          "placeholder",
+          "lexical_parameter",
+          "parameter_validation_trigger",
+          "report_trigger",
+          "between_pages_trigger",
+          "simple_format_trigger",
+          "complex_format_trigger",
+          "program_unit",
+          "attached_library",
+          "matrix",
+          "across_direction",
+          "heavy_anchor",
+          "chart",
+          "subreport",
+          "drillthrough",
+          "distribution"
+        ]
+      },
+      "title": "Weights",
+      "type": "object"
+    }
+  },
+  "title": "AssessmentConfig",
+  "type": "object"
+}

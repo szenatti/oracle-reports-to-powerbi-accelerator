@@ -1,0 +1,20 @@
+<report name="SYNTHETIC_PARAMETER_LOV" DTDVersion="9.0.2.0.0">
+  <data>
+    <dataSource name="Q_ORDERS">
+      <select><![CDATA[
+        SELECT order_id, order_status
+        FROM synthetic.synthetic_orders
+        WHERE order_status = :P_STATUS
+      ]]></select>
+    </dataSource>
+    <parameter name="P_STATUS" datatype="character" initialValue="OPEN">
+      <listOfValues restrictToList="yes">
+        <selectStatement><![CDATA[
+          SELECT status_name FROM synthetic.synthetic_statuses
+        ]]></selectStatement>
+      </listOfValues>
+    </parameter>
+    <userParameter name="P_CHANNEL" datatype="character"/>
+    <systemParameter name="DESTYPE" datatype="character"/>
+  </data>
+</report>

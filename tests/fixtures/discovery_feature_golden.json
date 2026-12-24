@@ -1,0 +1,89 @@
+{
+  "formula-program-units.xml": {
+    "ORA_DATA_ITEM": 2,
+    "ORA_FORMULA_COLUMN": 1,
+    "ORA_FORMULA_SIMPLE": 1,
+    "ORA_GROUP": 1,
+    "ORA_PLACEHOLDER_COLUMN": 1,
+    "ORA_PROGRAM_UNIT": 1,
+    "ORA_QUERY": 1,
+    "ORA_REPORT_TRIGGER": 1
+  },
+  "grouped-summary.xml": {
+    "ORA_DATA_ITEM": 3,
+    "ORA_GROUP": 2,
+    "ORA_QUERY": 1,
+    "ORA_SUMMARY_COLUMN": 2,
+    "ORA_SUMMARY_REGULAR": 2
+  },
+  "master-detail.xml": {
+    "ORA_BIND_COLUMN_REFERENCE": 1,
+    "ORA_DATA_ITEM": 5,
+    "ORA_DATA_LINK": 1,
+    "ORA_GROUP": 2,
+    "ORA_QUERY": 2
+  },
+  "parameter-lov.xml": {
+    "ORA_BIND_PARAMETER": 1,
+    "ORA_LIST_OF_VALUES": 1,
+    "ORA_LIST_OF_VALUES_QUERY": 1,
+    "ORA_PARAMETER": 1,
+    "ORA_PRINT_DESTINATION": 1,
+    "ORA_QUERY": 1,
+    "ORA_SYSTEM_PARAMETER": 1,
+    "ORA_USER_PARAMETER": 1
+  },
+  "phase4-complete.xml": {
+    "ORA_ATTACHED_LIBRARY": 1,
+    "ORA_BIND_PARAMETER": 2,
+    "ORA_BOILERPLATE": 1,
+    "ORA_DATA_ITEM": 8,
+    "ORA_DATA_LINK": 1,
+    "ORA_FIELD": 8,
+    "ORA_FORMAT_TRIGGER": 1,
+    "ORA_FORMULA_COLUMN": 5,
+    "ORA_FORMULA_SIMPLE": 5,
+    "ORA_GROUP": 4,
+    "ORA_LEXICAL_PARAMETER": 1,
+    "ORA_LIST_OF_VALUES": 2,
+    "ORA_LIST_OF_VALUES_QUERY": 1,
+    "ORA_PAGE_FOOTER": 2,
+    "ORA_PAGE_HEADER": 2,
+    "ORA_PAPER_LAYOUT": 1,
+    "ORA_PARAMETER": 2,
+    "ORA_PLACEHOLDER_COLUMN": 1,
+    "ORA_PRINT_DESTINATION": 1,
+    "ORA_PROGRAM_UNIT": 8,
+    "ORA_QUERY": 2,
+    "ORA_REPEATING_FRAME": 2,
+    "ORA_REPORT_TRIGGER": 1,
+    "ORA_SUMMARY_COLUMN": 3,
+    "ORA_SUMMARY_REGULAR": 3,
+    "ORA_SYSTEM_PARAMETER": 1,
+    "ORA_USER_PARAMETER": 1,
+    "ORA_VALIDATION_TRIGGER": 1
+  },
+  "simple-tabular.xml": {
+    "ORA_DATA_ITEM": 2,
+    "ORA_FIELD": 2,
+    "ORA_GROUP": 1,
+    "ORA_QUERY": 1,
+    "ORA_REPEATING_FRAME": 1
+  },
+  "z-simple-clone.xml": {
+    "ORA_DATA_ITEM": 2,
+    "ORA_FIELD": 2,
+    "ORA_GROUP": 1,
+    "ORA_QUERY": 1,
+    "ORA_REPEATING_FRAME": 1
+  },
+  "unsupported-features.xml": {
+    "ORA_BETWEEN_PAGES_TRIGGER": 1,
+    "ORA_LEXICAL_PARAMETER": 1,
+    "ORA_PARAMETER": 1,
+    "ORA_PROGRAM_UNIT": 1,
+    "ORA_QUERY": 1,
+    "ORA_REPORT_TRIGGER": 1,
+    "ORA_SRW_USER_EXIT": 1
+  }
+}
