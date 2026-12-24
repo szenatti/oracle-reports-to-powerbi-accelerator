@@ -16,7 +16,7 @@ dependencies = [
   "lxml>=5.3,<7",
   "pydantic>=2.10,<3",
   "PyYAML>=6.0.2,<7",
-  "sqlglot>=26,<30",
+  "sqlglot>=26,<31",
   "typer>=0.15,<1",
 ]
 
